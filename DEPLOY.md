@@ -19,7 +19,7 @@ In Vercel, open **Settings > Domains**, add the new domain, and set the old one 
 1. Done on 9 December 2026: Google Search Console is verified and has the sitemap. Keep the `google-site-verification` line in `index.html`, or Google drops the verification.
 2. Add the site to Bing Webmaster Tools and submit the same sitemap.
 3. Skip the Google Business Profile while all client work is online. Google only allows one for businesses that [meet customers in person](https://support.google.com/business/answer/13763036).
-4. Put the site link in the Instagram bio. Then add the Instagram link to the structured data as `sameAs`, next to `telephone`.
+4. Put the site link in the Instagram bio. The site already links to [@sm.builds88](https://www.instagram.com/sm.builds88/) in the footer and in the structured data (`sameAs`). If the username changes, change both.
 5. Ask each real client for a short written review you can show with their permission.
 
 ## WhatsApp number
