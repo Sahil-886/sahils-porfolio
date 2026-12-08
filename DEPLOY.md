@@ -16,11 +16,11 @@ In Vercel, open **Settings > Domains**, add the new domain, and set the old one 
 
 ## After the site is live
 
-1. Add the site to Google Search Console and submit `/sitemap.xml`. In its settings, check that the site is included in Search generative AI features.
+1. Done on 9 December 2026: Google Search Console is verified and has the sitemap. Keep the `google-site-verification` line in `index.html`, or Google drops the verification.
 2. Add the site to Bing Webmaster Tools and submit the same sitemap.
-3. Create a Google Business Profile with the same name, phone number and city as the site, and link it to the site.
+3. Skip the Google Business Profile while all client work is online. Google only allows one for businesses that [meet customers in person](https://support.google.com/business/answer/13763036).
 4. Put the site link in the Instagram bio. Then add the Instagram link to the structured data as `sameAs`, next to `telephone`.
-5. Ask each real client for a Google review.
+5. Ask each real client for a short written review you can show with their permission.
 
 ## WhatsApp number
 
