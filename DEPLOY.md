@@ -2,6 +2,8 @@
 
 This is a static site. Vercel deploys it from GitHub with no build step.
 
+`vercel.json` holds the browser security settings. `.vercelignore` keeps this file and `assets/README.txt` off the live site.
+
 ## Site address
 
 The site uses `https://www.sahilmakhamale.com`, which already points to this Vercel project. The address is in the canonical links, the share picture, the structured data, `sitemap.xml` and `robots.txt`.
