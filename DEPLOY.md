@@ -1,33 +1,22 @@
-# Vercel Deployment & Domain Configuration Guide
+# Deploying the SM Builds site
 
-## Production Base URL
-- **Primary Domain:** `https://sahilmakhamale.com`
-- **Canonical Source:** All SEO canonical tags, Open Graph meta tags, Twitter cards, `sitemap.xml`, and `robots.txt` use `https://sahilmakhamale.com`.
+This is a static site. Vercel deploys it from GitHub with no build step.
 
----
+## Connect the SM Builds domain
 
-## Step-by-Step Vercel Setup
+Search engines need to know the final address. Once you have bought the domain, run this in the project folder with your own domain in place of `example.com`. It switches on the canonical links, the share link and the sitemap.
 
-### 1. Rename Vercel Project Subdomain
-If the current Vercel deployment URL has a misspelling (e.g. `porfolio` instead of `portfolio`):
-1. Go to your **Vercel Dashboard** → Select the portfolio project.
-2. Click **Settings** → **General**.
-3. Under **Project Name**, change it to `sahil-portfolio` or `sahilmakhamale`.
-4. Click **Save**.
+```bash
+perl -pi -e 's/<!--DOMAIN //; s/ DOMAIN-->//; s/^#DOMAIN //; s/YOUR-DOMAIN/example.com/g' *.html sitemap.xml robots.txt
+```
 
-### 2. Attach Custom Domain (`sahilmakhamale.com`)
-1. Go to **Settings** → **Domains**.
-2. Click **Add Domain**.
-3. Enter `sahilmakhamale.com` and select **Add**.
-4. Vercel will automatically suggest adding `www.sahilmakhamale.com` as a redirect target.
+Then commit and push, and:
 
-### 3. DNS Configuration at Domain Registrar
-Update the DNS records at your domain registrar (e.g. GoDaddy, Namecheap, Cloudflare):
-- **A Record:**
-  - `Name`: `@`
-  - `Value`: `76.76.21.21`
-- **CNAME Record:**
-  - `Name`: `www`
-  - `Value`: `cname.vercel-dns.com`
+1. In Vercel, open the project, go to **Settings > Domains** and add the domain. Follow the DNS records it shows.
+2. Under **Settings > General**, rename the project to `sm-builds`.
+3. Add the site to Google Search Console and Bing Webmaster Tools, and submit `/sitemap.xml`.
+4. Create a Google Business Profile with the same name, phone number and city as the site.
 
-Once DNS propagates (usually 5–15 minutes), Vercel will generate free SSL certificates and redirect all traffic to `https://sahilmakhamale.com`.
+## WhatsApp number
+
+The number is in `js/main.js` and in the links and structured data of each HTML page. Search for `7262854580` to change it.

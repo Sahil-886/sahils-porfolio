@@ -1,4 +1,13 @@
+# Search engines and AI assistants are welcome.
+User-agent: GPTBot
+User-agent: OAI-SearchBot
+User-agent: ChatGPT-User
+User-agent: ClaudeBot
+User-agent: PerplexityBot
+User-agent: Google-Extended
+Allow: /
+
 User-agent: *
 Allow: /
 
-Sitemap: https://sahilmakhamale.com/sitemap.xml
+#DOMAIN Sitemap: https://YOUR-DOMAIN/sitemap.xml
