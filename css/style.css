@@ -423,14 +423,9 @@ h2 i,h1 i{font-style:normal;color:var(--soft)}
 p{text-wrap:pretty}
 .hero-ctas{display:flex;gap:12px;margin-top:32px;flex-wrap:wrap}
 
-/* ---------- Two-column sections and tables ---------- */
+/* ---------- Two-column sections ---------- */
 .split{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:28px 64px;align-items:start}
 .split>div>p{color:var(--muted);margin-top:14px}
-.table-wrap{overflow-x:auto}
-table{width:100%;border-collapse:collapse;text-align:left;font-variant-numeric:tabular-nums}
-th,td{padding:16px 20px 16px 0;border-bottom:1px solid var(--line);vertical-align:top}
-th{font-weight:600}td{color:var(--muted)}
-td.amt{color:var(--text);font-weight:600;white-space:nowrap}
 .svc{scroll-margin-top:96px}
 .svc ul{margin:16px 0 0 1.1em;color:var(--muted);font-size:.95rem}
 .svc li{margin-top:6px}
@@ -452,11 +447,6 @@ td.amt{color:var(--text);font-weight:600;white-space:nowrap}
   .split{grid-template-columns:minmax(0,1fr)}
   .nav-cta{margin-top:14px}
 }
-@media (max-width:540px){
-  .costs tr{display:grid;grid-template-columns:1fr auto;gap:4px 16px;padding:14px 0;border-bottom:1px solid var(--line)}
-  .costs tr>*{padding:0;border:0}
-  .costs tr>:last-child{grid-column:1/-1}
-}
 
 .card-head{display:grid;gap:4px}
 .card-head :is(h2,h3),.svc h2{font-size:1.5rem;line-height:1.2}
@@ -475,3 +465,15 @@ td.amt{color:var(--text);font-weight:600;white-space:nowrap}
 .split .faq-list{max-width:none;margin:0;width:100%}
 .faq-list summary{font-size:1.05rem}
 .faq-list .faq-answer{font-size:1rem;max-width:64ch}
+
+/* Wide cards span the row, with the picture beside the text */
+@media (min-width:900px){
+  .card-wide{grid-column:1/-1}
+  .card-wide:has(.shot):not(.filter-hidden){display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);grid-template-rows:1fr repeat(4,auto) 1fr;column-gap:36px}
+  .card-wide:has(.shot)>*{grid-column:2}
+  .card-wide .shot{grid-area:1/1/-1/2;align-self:center}
+  .card-wide:has(.shot) .card-head{grid-row:2}
+  .card-wide:has(.shot) .case-study-details{grid-row:3}
+  .card-wide:has(.shot) .stack{grid-row:4}
+  .card-wide:has(.shot) .links{grid-row:5}
+}

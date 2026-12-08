@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chaar Rasta Stores | Local store demo by SM Builds</title>
+<meta name="description" content="Demo website for a local grocery store by SM Builds: a shopping list in English, Hindi or Marathi that customers send on WhatsApp.">
+<!-- Fictional business, so search engines should not list it -->
+<meta name="robots" content="noindex, follow">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%2314307F'/><path fill='%23FFC22B' d='M10 16h44v14a7.3 7.3 0 0 1-14.6 0 7.3 7.3 0 0 1-14.7 0 7.3 7.3 0 0 1-14.7 0zM16 42h32v10H16z'/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Kalam:wght@400;700&family=Mukta:wght@400;500;700&display=swap">
+<style>
+:root{--blue:#14307F;--deep:#0B1E55;--sun:#FFC22B;--red:#D4213A;--rule:#A9C4EC}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{font:400 1.0938rem/1.5 Mukta,system-ui,sans-serif;background:var(--sun);color:var(--deep)}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer}
+h1,h2,h3{font-family:"Baloo 2",Mukta,sans-serif;font-weight:800;line-height:1.1;text-wrap:balance}
+:focus-visible{outline:3px solid var(--deep);outline-offset:3px;border-radius:4px}
+.wrap{max-width:1200px;margin-inline:auto;padding-inline:clamp(16px,3.4vw,36px)}
+.demo{background:var(--deep);color:#fff;font-size:.9688rem}
+.demo .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 24px;padding-block:8px}
+.demo a{color:#fff;text-underline-offset:3px}
+
+/* Painted signboard and awning */
+.sign{background:var(--blue);color:#fff;text-align:center;padding:clamp(22px,3.4vw,40px) 0 clamp(20px,3vw,34px);border-block:7px solid var(--sun);outline:3px solid var(--red);outline-offset:-14px}
+.sign h1{font-size:clamp(2.5rem,9.4vw,7.25rem);line-height:.95;color:var(--sun);letter-spacing:-.01em;text-shadow:1px 1px 0 var(--red),2px 2px 0 var(--red),3px 3px 0 var(--red),4px 4px 0 var(--red),5px 5px 0 var(--red)}
+.sign p{font-size:clamp(1.0938rem,2vw,1.4rem);margin-top:14px;padding-inline:28px}
+.sign .dev{font:800 clamp(1.4rem,3.4vw,2.5rem)/1.2 "Baloo 2",sans-serif;margin-top:10px}
+.awning{height:44px;--s:56px;background:repeating-linear-gradient(90deg,var(--red) 0 var(--s),#fff var(--s) calc(var(--s)*2));-webkit-mask:linear-gradient(#000 0 0) top/100% 18px no-repeat,radial-gradient(circle at 50% 0,#000 26px,#0000 27px) 0 16px/var(--s) 28px repeat-x;mask:linear-gradient(#000 0 0) top/100% 18px no-repeat,radial-gradient(circle at 50% 0,#000 26px,#0000 27px) 0 16px/var(--s) 28px repeat-x}
+
+.quick{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px 32px;padding-block:22px 10px}
+.open{display:flex;align-items:center;gap:10px;font-weight:700;font-size:1.1875rem}
+.open::before{content:"";width:14px;height:14px;border-radius:50%;background:var(--c,#0B7A3B)}
+.langs{display:flex;background:#fff;border-radius:10px;padding:4px}
+.langs button{border:0;background:none;min-height:44px;padding:4px 16px;border-radius:7px;font-weight:500}
+.langs [aria-pressed=true]{background:var(--blue);color:#fff}
+
+.main{display:grid;grid-template-columns:minmax(0,1fr) 384px;gap:36px;align-items:start;padding-block:20px 72px}
+.head h2{font-size:clamp(1.8rem,3.2vw,2.6rem)}
+.head p{max-width:56ch}
+.find{position:sticky;top:0;z-index:3;background:var(--sun);padding-block:14px}
+.find input{width:100%;min-height:54px;border:3px solid var(--blue);border-radius:10px;background:#fff;padding:8px 16px;font-size:1.125rem}
+.find input::placeholder{color:#5A6B9B;opacity:1}
+.aisle{margin-top:22px}
+.aisle h3{font-size:1.5rem;border-bottom:3px solid var(--blue);padding-bottom:4px}
+.aisle ul{list-style:none;display:grid;grid-template-columns:1fr 1fr;column-gap:32px}
+.aisle li{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:64px;border-bottom:1.5px solid rgba(20,48,127,.3)}
+.aisle b{font-weight:500;font-size:1.1875rem;display:block;line-height:1.25}
+.aisle small{font-size:.9688rem}
+.add{border:0;background:var(--blue);color:#fff;font-weight:700;border-radius:8px;min-height:44px;padding:4px 18px;flex:none}
+.add:hover{background:var(--deep)}
+.st{display:flex;align-items:center;background:#fff;border-radius:8px;flex:none}
+.st button{width:44px;height:44px;border:0;background:none;font-size:1.35rem;font-weight:700;line-height:1}
+.st output{min-width:22px;text-align:center;font-weight:700}
+.none{padding-block:24px}
+
+/* The shopping list slip */
+.slip{position:sticky;top:20px;background:#fff;color:var(--blue);padding:26px 22px 22px 62px;box-shadow:0 14px 30px -10px rgba(80,50,0,.5);rotate:.7deg;background-image:linear-gradient(90deg,#0000 46px,#E8808E 46px 48px,#0000 48px),repeating-linear-gradient(#0000 0 37px,var(--rule) 37px 38px);background-position:0 0,0 22px;max-height:calc(100vh - 40px);display:flex;flex-direction:column}
+.slip h2{font:700 1.5rem/38px Kalam,cursive}
+.slip ol{list-style:none;font:400 1.25rem/38px Kalam,cursive;min-height:190px;overflow:auto;flex:1}
+.slip li{display:flex;justify-content:space-between;gap:12px;white-space:nowrap}
+.slip li span:first-child{overflow:hidden;text-overflow:ellipsis}
+.slip .hint{font:400 1.25rem/38px Kalam,cursive;white-space:normal}
+.how{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px;background:#fff}
+.how label{display:flex;align-items:center;gap:8px;border:2px solid var(--rule);border-radius:8px;min-height:46px;padding:4px 12px;cursor:pointer;line-height:1.15}
+.how label:has(:checked){border-color:var(--blue);font-weight:700}
+.how input{accent-color:var(--blue);width:18px;height:18px}
+.send{width:100%;margin-top:10px;min-height:54px;border:0;border-radius:8px;background:#0B7A3B;color:#fff;font-weight:700;font-size:1.125rem;line-height:1.2}
+.send:hover{background:#075E2D}
+.send[disabled]{background:#56648C;cursor:default}
+@media (prefers-reduced-motion:no-preference){
+  .slip li.new{animation:write .55s linear}
+  @keyframes write{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}}
+}
+
+/* Find us */
+.where{background:var(--blue);color:#fff;padding-block:clamp(48px,6vw,80px)}
+.where .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:36px 56px;align-items:center}
+.where h2{font-size:clamp(1.8rem,3.2vw,2.6rem);color:var(--sun)}
+.where dl{margin-top:18px;display:grid;gap:14px}
+.where dt{font-weight:700}
+.where svg{width:100%;height:auto;border-radius:12px;display:block}
+.where text{font:700 17px Mukta,sans-serif;fill:var(--deep)}
+footer{background:var(--deep);color:#fff;padding-block:26px 30px}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 32px}
+footer a{color:#fff}
+
+dialog{margin:auto;border:0;border-radius:16px;width:min(460px,calc(100vw - 24px));max-height:calc(100dvh - 24px);overflow:auto;padding:24px;color:var(--deep)}
+dialog::backdrop{background:rgba(11,30,85,.65)}
+dialog h2{font-size:1.5rem}
+.msg{background:#DDF5D3;border-radius:12px 12px 2px 12px;padding:14px 16px;margin-block:14px;white-space:pre-line}
+dialog .add{width:100%;min-height:50px;margin-top:16px}
+.tab{display:none}
+
+@media (max-width:940px){
+  .main{grid-template-columns:minmax(0,1fr);padding-bottom:110px}
+  .slip{position:relative;top:0;max-height:none;rotate:none}
+  .tab{display:block;position:fixed;left:12px;right:12px;bottom:12px;z-index:4;min-height:56px;border:0;border-radius:12px;background:var(--blue);color:#fff;font-weight:700;font-size:1.125rem;box-shadow:0 8px 24px rgba(60,40,0,.45)}
+  .tab[hidden]{display:none}
+  .where .wrap{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:640px){
+  .aisle ul{grid-template-columns:minmax(0,1fr)}
+  .awning{--s:40px;height:38px;-webkit-mask:linear-gradient(#000 0 0) top/100% 18px no-repeat,radial-gradient(circle at 50% 0,#000 18px,#0000 19px) 0 16px/var(--s) 22px repeat-x;mask:linear-gradient(#000 0 0) top/100% 18px no-repeat,radial-gradient(circle at 50% 0,#000 18px,#0000 19px) 0 16px/var(--s) 22px repeat-x}
+  .sign h1 span{display:block}
+  .langs{width:100%}.langs button{flex:1;padding-inline:6px}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="demo"><div class="wrap"><span>Demo website by SM Builds. This is not a real shop.</span><span><a href="/projects.html">All demos</a> &nbsp; <a href="/#contact">Get one like this</a></span></div></div>
+
+<header>
+  <div class="sign"><h1><span>Chaar Rasta</span> <span>Stores</span></h1><p class="dev" lang="mr">चार रस्ता स्टोअर्स</p><p data-t="tag"></p></div>
+  <div class="awning" aria-hidden="true"></div>
+</header>
+
+<div class="wrap quick"><p class="open" id="open"></p><div class="langs" id="langs" role="group" aria-label="Language"><button data-l="en" lang="en">English</button><button data-l="hi" lang="hi">हिन्दी</button><button data-l="mr" lang="mr">मराठी</button></div></div>
+
+<main class="wrap main">
+  <div>
+    <div class="head"><h2 data-t="title"></h2><p data-t="intro"></p></div>
+    <div class="find"><input id="q" type="search" autocomplete="off"></div>
+    <div id="aisles"></div>
+  </div>
+  <aside class="slip" id="slip" aria-label="Shopping list"><h2 data-t="list"></h2><ol id="list"></ol>
+    <div class="how"><label><input type="radio" name="how" value="deliver" checked><span data-t="deliver"></span></label><label><input type="radio" name="how" value="pickup"><span data-t="pickup"></span></label></div>
+    <button class="send" id="send" data-t="send"></button></aside>
+</main>
+<button class="tab" id="tab" hidden></button>
+
+<section class="where"><div class="wrap">
+  <div><h2 data-t="where"></h2><dl>
+    <div><dt data-t="addr"></dt><dd data-t="addrv"></dd></div>
+    <div><dt data-t="hours"></dt><dd data-t="hoursv"></dd></div>
+    <div><dt data-t="area"></dt><dd data-t="areav"></dd></div></dl></div>
+  <svg viewBox="0 0 560 340" role="img" aria-label="Map: the shop is on the corner where four roads meet, opposite the bus stop">
+    <rect width="560" height="340" fill="#FFD56B"/><g stroke="#fff" stroke-width="56" fill="none"><path d="M-20 196C150 176 380 170 590 138"/><path d="M262 -20C276 110 284 230 318 370"/></g>
+    <g stroke="#14307F" stroke-width="2.5" stroke-dasharray="12 11" fill="none" opacity=".45"><path d="M-20 196C150 176 380 170 590 138"/><path d="M262 -20C276 110 284 230 318 370"/></g>
+    <g fill="#F3A712"><rect x="40" y="36" width="92" height="62" rx="5"/><rect x="150" y="58" width="74" height="72" rx="5"/><rect x="428" y="212" width="98" height="78" rx="5"/><rect x="70" y="240" width="120" height="66" rx="5"/></g>
+    <rect x="330" y="40" width="112" height="78" rx="5" fill="#14307F"/><path d="M324 118h124v12a10.3 10.3 0 0 1-20.6 0 10.3 10.3 0 0 1-20.7 0 10.3 10.3 0 0 1-20.7 0 10.3 10.3 0 0 1-20.6 0 10.3 10.3 0 0 1-20.7 0 10.3 10.3 0 0 1-20.7 0z" fill="#D4213A"/>
+    <text x="386" y="75" text-anchor="middle" style="fill:#FFC22B">Chaar Rasta</text><text x="386" y="97" text-anchor="middle" style="fill:#FFC22B">Stores</text>
+    <circle cx="226" cy="222" r="9" fill="#D4213A"/><text x="212" y="228" text-anchor="end" data-t="bus"></text><text x="477" y="257" text-anchor="middle" data-t="school"></text><text x="130" y="279" text-anchor="middle" data-t="temple"></text></svg>
+</div></section>
+<footer><div class="wrap"><span>Chaar Rasta Stores, a demo shop</span><a href="/">Built by SM Builds, Pune</a></div></footer>
+
+<dialog id="sent" aria-labelledby="s-title"><h2 id="s-title" data-t="preview"></h2><p class="msg" id="msg"></p><p data-t="note"></p><button class="add" id="close" data-t="close"></button></dialog>
+
+<script>
+(() => {
+  const $ = id => document.getElementById(id);
+  // [English, Hindi, Marathi]
+  const L = { en: 0, hi: 1, mr: 2 };
+  const T = {
+    tag: ['Groceries, spices and daily needs at the corner', 'किराना, मसाले और रोज़ का सामान, बस नुक्कड़ पर', 'किराणा, मसाले आणि रोजच्या वस्तू, कोपऱ्यावरच'],
+    title: ['Write your list. We pack it.', 'अपनी लिस्ट बनाइए, हम पैक करेंगे।', 'तुमची यादी करा, आम्ही पॅक करतो.'],
+    intro: ['Tap what you need and send the list on WhatsApp. We reply with the total.', 'जो चाहिए उसे चुनें और लिस्ट WhatsApp पर भेजें। हम कुल रकम बता देंगे।', 'हवे ते निवडा आणि यादी WhatsApp वर पाठवा. आम्ही एकूण रक्कम कळवतो.'],
+    search: ['Search: rice, हल्दी, साखर', 'खोजें: चावल, हल्दी, चीनी', 'शोधा: तांदूळ, हळद, साखर'],
+    list: ['Shopping list', 'सामान की लिस्ट', 'सामानाची यादी'],
+    hint: ['Nothing here yet. Add something from the shelves.', 'अभी कुछ नहीं है। सामान चुनिए।', 'अजून काही नाही. सामान निवडा.'],
+    deliver: ['Deliver it', 'घर भेजें', 'घरी पाठवा'], pickup: ["I'll collect", 'मैं ले जाऊंगा/जाऊंगी', 'मी घेऊन जाईन'],
+    send: ['Send list on WhatsApp', 'लिस्ट WhatsApp पर भेजें', 'यादी WhatsApp वर पाठवा'],
+    add: ['Add', 'जोड़ें', 'घ्या'], none: ['Not on our shelves. Try another word.', 'यह नहीं मिला। दूसरा शब्द लिखकर देखें।', 'हे सापडले नाही. दुसरा शब्द वापरून पहा.'],
+    where: ['Where the four roads meet', 'जहां चार रास्ते मिलते हैं', 'जिथे चार रस्ते मिळतात'],
+    addr: ['Address', 'पता', 'पत्ता'], addrv: ['Sample address: Shop 4, Main Road, Pune', 'नमूना पता: दुकान 4, मेन रोड, पुणे', 'नमुना पत्ता: दुकान ४, मेन रोड, पुणे'],
+    hours: ['Hours', 'समय', 'वेळ'], hoursv: ['Monday to Saturday, 7:30 am to 9:30 pm. Sunday until 2 pm.', 'सोमवार से शनिवार, सुबह 7:30 से रात 9:30। रविवार दोपहर 2 बजे तक।', 'सोमवार ते शनिवार, सकाळी ७:३० ते रात्री ९:३०. रविवारी दुपारी २ पर्यंत.'],
+    area: ['Home delivery', 'होम डिलीवरी', 'घरपोच सेवा'], areav: ['Within 2 km, the same day', '2 किमी के अंदर, उसी दिन', '२ किमीच्या आत, त्याच दिवशी'],
+    bus: ['Bus stop', 'बस स्टॉप', 'बस थांबा'], school: ['School', 'स्कूल', 'शाळा'], temple: ['Temple', 'मंदिर', 'मंदिर'],
+    open: ['Open now', 'अभी खुला है', 'आता सुरू आहे'], shut: ['Closed now. Send your list for the morning.', 'अभी बंद है। सुबह के लिए लिस्ट भेज दें।', 'आता बंद आहे. सकाळसाठी यादी पाठवा.'],
+    preview: ['Your message is ready', 'आपका मैसेज तैयार है', 'तुमचा मेसेज तयार आहे'],
+    note: ['This is a demo, so nothing is sent. On a real site this opens WhatsApp with the shop.', 'यह डेमो है, इसलिए कुछ भेजा नहीं जाता। असली साइट पर यहां दुकान का WhatsApp खुलता है।', 'हा डेमो आहे, त्यामुळे काही पाठवले जात नाही. खऱ्या साइटवर इथे दुकानाचे WhatsApp उघडते.'],
+    close: ['Back to the list', 'लिस्ट पर वापस', 'यादीकडे परत'], hello: ['Hello, please pack this for me:', 'नमस्ते, यह सामान पैक कर दीजिए:', 'नमस्कार, हे सामान पॅक करा:'],
+    see: ['See list', 'लिस्ट देखें', 'यादी पहा']
+  };
+  const shelves = [
+    [['Rice and flour', 'चावल और आटा', 'तांदूळ आणि पीठ'], [['Basmati rice', 'बासमती चावल', 'बासमती तांदूळ', '1 kg'], ['Kolam rice', 'कोलम चावल', 'कोलम तांदूळ', '1 kg'], ['Wheat flour', 'गेहूं का आटा', 'गव्हाचे पीठ', '1 kg'], ['Jowar flour', 'ज्वार का आटा', 'ज्वारीचे पीठ', '1 kg'], ['Poha', 'पोहा', 'पोहे', '500 g'], ['Rava', 'सूजी', 'रवा', '500 g']]],
+    [['Dal and beans', 'दाल और दलहन', 'डाळी आणि कडधान्ये'], [['Toor dal', 'तूर दाल', 'तूर डाळ', '1 kg'], ['Moong dal', 'मूंग दाल', 'मूग डाळ', '500 g'], ['Chana dal', 'चना दाल', 'हरभरा डाळ', '500 g'], ['Masoor dal', 'मसूर दाल', 'मसूर डाळ', '500 g'], ['Kabuli chana', 'काबुली चना', 'काबुली चणे', '500 g'], ['Rajma', 'राजमा', 'राजमा', '500 g']]],
+    [['Spices', 'मसाले', 'मसाले'], [['Turmeric', 'हल्दी', 'हळद', '100 g'], ['Red chilli powder', 'लाल मिर्च पाउडर', 'लाल तिखट', '100 g'], ['Cumin seeds', 'जीरा', 'जिरे', '100 g'], ['Mustard seeds', 'राई', 'मोहरी', '100 g'], ['Goda masala', 'गोडा मसाला', 'गोडा मसाला', '100 g'], ['Salt', 'नमक', 'मीठ', '1 kg']]],
+    [['Oil, sugar and tea', 'तेल, चीनी और चाय', 'तेल, साखर आणि चहा'], [['Groundnut oil', 'मूंगफली तेल', 'शेंगदाणा तेल', '1 L'], ['Sunflower oil', 'सूरजमुखी तेल', 'सूर्यफूल तेल', '1 L'], ['Sugar', 'चीनी', 'साखर', '1 kg'], ['Jaggery', 'गुड़', 'गूळ', '500 g'], ['Tea powder', 'चाय पत्ती', 'चहा पावडर', '250 g'], ['Coffee', 'कॉफी', 'कॉफी', '100 g']]],
+    [['Dairy and fresh', 'दूध और ताज़ा सामान', 'दूध आणि ताजे पदार्थ'], [['Milk', 'दूध', 'दूध', '500 ml'], ['Curd', 'दही', 'दही', '400 g'], ['Paneer', 'पनीर', 'पनीर', '200 g'], ['Butter', 'मक्खन', 'लोणी', '100 g'], ['Eggs', 'अंडे', 'अंडी', '× 6'], ['Bread', 'ब्रेड', 'ब्रेड', '400 g']]],
+    [['Around the house', 'घर का सामान', 'घरगुती वस्तू'], [['Washing powder', 'कपड़े धोने का पाउडर', 'कपडे धुण्याची पावडर', '1 kg'], ['Dishwash bar', 'बर्तन धोने का साबुन', 'भांडी घासण्याचा साबण', '× 1'], ['Bath soap', 'नहाने का साबुन', 'अंघोळीचा साबण', '× 1'], ['Floor cleaner', 'फ़र्श क्लीनर', 'फरशी क्लीनर', '1 L'], ['Matchbox', 'माचिस', 'काडेपेटी', '× 10'], ['Incense sticks', 'अगरबत्ती', 'उदबत्ती', '× 1']]]
+  ];
+  const items = shelves.flatMap((s, a) => s[1].map((n, b) => ({ key: `${a}-${b}`, n })));
+  let lang = 'en', list = new Map(), fresh = '';
+  try {
+    lang = L[localStorage.getItem('crs-lang')] !== undefined ? localStorage.getItem('crs-lang') : 'en';
+    list = new Map((JSON.parse(sessionStorage.getItem('crs-list')) || []).filter(([k]) => items.some(i => i.key === k)));
+  } catch (e) {}
+  const t = k => T[k][L[lang]];
+
+  function drawShelves() {
+    const q = $('q').value.trim().toLowerCase();
+    $('aisles').innerHTML = shelves.map(([name, goods], a) => {
+      const rows = goods.map((n, b) => [n, `${a}-${b}`]).filter(([n]) => !q || n.slice(0, 3).some(x => x.toLowerCase().includes(q)));
+      return rows.length ? `<section class="aisle"><h3>${name[L[lang]]}</h3><ul>${rows.map(([n, k]) => `<li><span><b>${n[L[lang]]}</b><small>${n[3]}</small></span>${control(k, n)}</li>`).join('')}</ul></section>` : '';
+    }).join('') || `<p class="none">${t('none')}</p>`;
+  }
+  const control = (k, n) => list.has(k) ? `<span class="st"><button data-k="${k}" data-by="-1" aria-label="− ${n[L[lang]]}">−</button><output>${list.get(k)}</output><button data-k="${k}" data-by="1" aria-label="+ ${n[L[lang]]}">+</button></span>`
+    : `<button class="add" data-k="${k}" data-by="1" aria-label="${t('add')}: ${n[L[lang]]}">${t('add')}</button>`;
+  function drawList() {
+    $('list').innerHTML = list.size ? [...list].map(([k, c]) => { const n = items.find(i => i.key === k).n; return `<li class="${k === fresh ? 'new' : ''}"><span>${n[L[lang]]}</span><span>${qty(n[3], c)}</span></li>`; }).join('') : `<li class="hint">${t('hint')}</li>`;
+    fresh = '';
+    $('send').disabled = !list.size;
+    $('tab').textContent = `${t('see')} (${list.size})`;
+    toggleTab();
+  }
+  // 2 × 500 g reads better than 1000 g on a shop list
+  const qty = (unit, c) => unit.startsWith('×') ? `× ${parseInt(unit.slice(1)) * c}` : c > 1 ? `${c} × ${unit}` : unit;
+
+  function setLang(l) {
+    lang = l;
+    document.documentElement.lang = l;
+    document.querySelectorAll('[data-t]').forEach(el => { el.textContent = t(el.dataset.t); });
+    $('langs').querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.l === l));
+    $('q').placeholder = t('search'); $('q').setAttribute('aria-label', t('search'));
+    const now = new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Kolkata', weekday: 'short', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }).formatToParts(new Date());
+    const g = k => now.find(p => p.type === k).value, m = +g('hour') * 60 + +g('minute'), isOpen = m >= 450 && m < (g('weekday') === 'Sun' ? 840 : 1290);
+    $('open').textContent = t(isOpen ? 'open' : 'shut');
+    $('open').style.setProperty('--c', isOpen ? '#0B7A3B' : '#D4213A');
+    drawShelves(); drawList();
+    try { localStorage.setItem('crs-lang', l); } catch (e) {}
+  }
+  $('langs').addEventListener('click', e => { if (e.target.dataset.l) setLang(e.target.dataset.l); });
+  $('q').addEventListener('input', drawShelves);
+  $('aisles').addEventListener('click', e => {
+    const b = e.target.closest('[data-k]');
+    if (!b) return;
+    const k = b.dataset.k, c = (list.get(k) || 0) + +b.dataset.by;
+    if (!list.has(k)) fresh = k;
+    c > 0 ? list.set(k, Math.min(c, 20)) : list.delete(k);
+    const li = b.closest('li'), n = items.find(i => i.key === k).n;
+    li.lastElementChild.outerHTML = control(k, n);
+    (li.querySelector(`[data-by="${b.dataset.by}"]`) || li.querySelector('button')).focus({ preventScroll: true });
+    drawList();
+    $('list').scrollTop = fresh ? 1e6 : $('list').scrollTop;
+    try { sessionStorage.setItem('crs-list', JSON.stringify([...list])); } catch (e) {}
+  });
+  $('send').addEventListener('click', () => {
+    const how = document.querySelector('[name=how]:checked').value;
+    $('msg').textContent = `${t('hello')}\n\n${[...list].map(([k, c], i) => { const n = items.find(x => x.key === k).n; return `${i + 1}. ${n[L[lang]]}, ${qty(n[3], c)}`; }).join('\n')}\n\n${t(how)}`;
+    $('sent').showModal();
+  });
+  $('close').addEventListener('click', () => $('sent').close());
+
+  // Phone: a button that jumps to the list, hidden once the list is on screen
+  let seen = false;
+  const toggleTab = () => { $('tab').hidden = seen || !list.size; };
+  new IntersectionObserver(es => { seen = es[0].isIntersecting; toggleTab(); }).observe($('slip'));
+  $('tab').addEventListener('click', () => $('slip').scrollIntoView());
+  setLang(lang);
+})();
+</script>
+</body>
+</html>

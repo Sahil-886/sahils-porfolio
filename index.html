@@ -70,10 +70,18 @@
    "mainEntity": [
     {
      "@type": "Question",
+     "name": "Can I get a website like one of the demos?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes. The demos are made-up businesses we built to show what a cafe, online shop or local store website can do. Tell us which one is closest to what you need, and we design yours with your own name, photos and products."
+     }
+    },
+    {
+     "@type": "Question",
      "name": "How much does a website from SM Builds cost?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "Every project gets a fixed quote based on the number of pages and the features you need. You pay 50% to start and 50% on delivery. Hosting and a domain usually add ₹200–500 a month, paid directly to the provider."
+      "text": "It depends on the number of pages and the features you need, so every project gets its own quote. Tell us what you need on a free 15-minute call and we send you a fixed quote before any work starts."
      }
     },
     {
@@ -81,7 +89,7 @@
      "name": "How long does it take to build a business website?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "A standard 4–5 page business website takes about 7 days from the day you share your text, photos and logo. Web apps and mobile apps are scoped individually, and you get a timeline before work starts."
+      "text": "A standard 4–5 page business website takes about 7 days from the day you share your text, photos and logo. Online shops, web apps and mobile apps are scoped individually, and you get a timeline before work starts."
      }
     },
     {
@@ -89,7 +97,7 @@
      "name": "Is the sample homepage really free?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "Yes. We design a sample homepage for your business before you pay anything. If you like it, you pay 50% and we build the full site."
+      "text": "Yes. We design a sample homepage for your business before you pay anything. If you like it, we send you a quote for the full site."
      }
     },
     {
@@ -160,7 +168,7 @@ html:not(.motion) .home>nav{background:var(--bg);border-bottom:1px solid var(--l
   .dark-nav .nav-links .nav-cta,.dark-nav .nav-links .nav-cta:hover{background:#fff;color:var(--text)}
 }
 
-#story,#manifesto{padding:0;position:relative}
+#story,#manifesto{padding:0;position:relative;overflow-x:clip}
 /* Hero */
 .st-hero{position:absolute;inset:0 0 auto;height:100vh;height:100svh;z-index:9;pointer-events:none;text-align:center}
 .st-hero h1{position:absolute;left:0;right:0;top:41%;height:0;font-size:var(--hfs);letter-spacing:-.035em;line-height:1;font-weight:560}
@@ -262,7 +270,7 @@ html:not(.motion) .home>nav{background:var(--bg);border-bottom:1px solid var(--l
   <header class="st-hero">
     <h1><span class="hl" id="hl">Ideas in Motion</span> <span class="hl-sub">Websites, apps and AI from a web agency in Pune</span></h1>
     <div class="st-icons" id="icons" aria-hidden="true"></div>
-    <div class="st-cta"><a class="btn btn-primary" href="#contact">Get a free sample homepage</a><a class="btn btn-ghost" href="projects.html">See our work</a></div>
+    <div class="st-cta"><a class="btn btn-primary" href="#contact">Get a free sample homepage</a><a class="btn btn-ghost" href="projects.html">Try our demo sites</a></div>
     <div class="st-plane" id="plane" aria-hidden="true"></div>
   </header>
 
@@ -272,7 +280,7 @@ html:not(.motion) .home>nav{background:var(--bg);border-bottom:1px solid var(--l
     <div class="st-process" id="process">
       <h2><span class="w g">From</span> <span class="w">idea</span> <span class="w st-chip" aria-hidden="true"></span> <span class="w g">to</span> <span class="w">launch</span><br><span class="w">built</span> <span class="w g">through</span> <span class="w">real</span> <span class="w">process</span></h2>
       <p>Turning concepts into working websites and apps.</p>
-      <a class="st-pill" href="projects.html">View all projects <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+      <a class="st-pill" href="projects.html">Try our demo sites <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
     </div>
 
     <div class="st-sky" id="sky">
@@ -314,29 +322,39 @@ html:not(.motion) .home>nav{background:var(--bg);border-bottom:1px solid var(--l
 <!-- ═══ WORK ═══ -->
 <section class="wrap">
   <div class="sec-head reveal">
-    <h2>Recent work</h2>
-    <p>SM Builds is a web design and development agency in Pune, India. It builds business websites, mobile apps and AI integrations for small and growing businesses. We have worked with Kwigo, Prithvi Hospitality and One Stroke Drawing Institute.</p>
+    <h2>Websites <i>you can try</i></h2>
+    <p>SM Builds is a web design and development agency in Pune, India. It builds business websites, mobile apps and AI integrations for small and growing businesses. These are demo websites for made-up businesses. Open one and use it like a customer would.</p>
   </div>
   <div class="work-grid">
-    <article class="card card-case-study reveal" data-category="web" id="kwigo">
-      <a class="shot" href="https://kwigo.co" target="_blank" rel="noopener"><img src="/assets/kwigo-screenshot.png" alt="Kwigo travel website homepage with trip search and package buttons" width="1200" height="750" loading="lazy"></a>
-      <div class="card-head"><h3>Kwigo</h3><span class="tag">Client website, travel</span></div>
+    <article class="card card-case-study card-wide reveal" data-category="demo" id="cafe">
+      <a class="shot" href="https://demo-cafeweb-ten.vercel.app" target="_blank" rel="noopener"><img src="/assets/demo-cafe.webp" alt="The Coffee Room demo homepage, showing the front of a cafe at dusk" width="1280" height="720" loading="lazy"></a>
+      <div class="card-head"><h3>The Coffee Room</h3><span class="tag">Demo website, cafe</span></div>
       <div class="case-study-details">
-        <div class="cs-row"><span class="cs-label">Needed</span><p class="cs-text">The old booking experience looked dated, and visitors had no clear path from browsing a trip to asking about it.</p></div>
-        <div class="cs-row"><span class="cs-label">Built</span><p class="cs-text">A full redesign with a sharper brand, trip search on the first screen and a direct way to talk to an expert.</p></div>
+        <div class="cs-row"><span class="cs-label">For</span><p class="cs-text">Cafes, restaurants and bakeries</p></div>
+        <div class="cs-row"><span class="cs-label">Try it</span><p class="cs-text">Scroll to walk in through the front door, look around the room, read the menu and ask for a table.</p></div>
       </div>
-      <div class="stack"><span>HTML/CSS/JS</span><span>UI redesign</span><span>Responsive</span></div>
-      <div class="links"><a class="btn btn-ghost btn-sm" href="https://kwigo.co" target="_blank" rel="noopener">Visit Kwigo ↗</a></div>
+      <div class="stack"><span>Scroll walkthrough</span><span>Menu</span><span>Table booking</span></div>
+      <div class="links"><a class="btn btn-primary btn-sm" href="https://demo-cafeweb-ten.vercel.app" target="_blank" rel="noopener">Try the Coffee Room demo ↗</a></div>
     </article>
-    <article class="card card-case-study reveal" data-category="web" id="trekcaptain">
-      <a class="shot" href="https://trek-captain-qtrt.vercel.app/" target="_blank" rel="noopener"><img src="/assets/trekcaptain.png" alt="Trek Captain web app homepage showing trek capacity and payment tracking" width="1200" height="750" loading="lazy"></a>
-      <div class="card-head"><h3>Trek Captain</h3><span class="tag">Our own product, web app</span></div>
+    <article class="card card-case-study reveal" data-category="demo" id="pottery">
+      <a class="shot" href="/demos/pottery-shop.html"><img src="/assets/demo-pottery.webp" alt="Ovenbird Pottery demo shop, with six blue pots on a shelf and a choice of glazes" width="1280" height="720" loading="lazy"></a>
+      <div class="card-head"><h3>Ovenbird Pottery</h3><span class="tag">Demo website, online shop</span></div>
       <div class="case-study-details">
-        <div class="cs-row"><span class="cs-label">Needed</span><p class="cs-text">Trek leaders were tracking people in spreadsheets, chasing payments across UPI, bank and cash, and typing itineraries by hand.</p></div>
-        <div class="cs-row"><span class="cs-label">Built</span><p class="cs-text">A dashboard with live rosters, payment tracking and one-tap itinerary exports for WhatsApp groups.</p></div>
+        <div class="cs-row"><span class="cs-label">For</span><p class="cs-text">Brands and makers who sell online</p></div>
+        <div class="cs-row"><span class="cs-label">Try it</span><p class="cs-text">Change the glaze and every pot changes with it. Then add a few to the bag and go to checkout.</p></div>
       </div>
-      <div class="stack"><span>Next.js</span><span>React</span><span>Tailwind CSS</span></div>
-      <div class="links"><a class="btn btn-ghost btn-sm" href="https://trek-captain-qtrt.vercel.app/" target="_blank" rel="noopener">Visit Trek Captain ↗</a></div>
+      <div class="stack"><span>Product options</span><span>Filters</span><span>Cart and checkout</span></div>
+      <div class="links"><a class="btn btn-primary btn-sm" href="/demos/pottery-shop.html">Try the Ovenbird Pottery demo</a></div>
+    </article>
+    <article class="card card-case-study reveal" data-category="demo" id="grocery">
+      <a class="shot" href="/demos/grocery-store.html"><img src="/assets/demo-grocery.webp" alt="Chaar Rasta Stores demo site, with grocery shelves and a handwritten shopping list" width="1280" height="720" loading="lazy"></a>
+      <div class="card-head"><h3>Chaar Rasta Stores</h3><span class="tag">Demo website, local store</span></div>
+      <div class="case-study-details">
+        <div class="cs-row"><span class="cs-label">For</span><p class="cs-text">Grocery, medical, hardware and other neighbourhood shops</p></div>
+        <div class="cs-row"><span class="cs-label">Try it</span><p class="cs-text">Switch to Hindi or Marathi, build a shopping list and see the WhatsApp message the shop would get.</p></div>
+      </div>
+      <div class="stack"><span>Three languages</span><span>Search</span><span>WhatsApp orders</span></div>
+      <div class="links"><a class="btn btn-primary btn-sm" href="/demos/grocery-store.html">Try the Chaar Rasta Stores demo</a></div>
     </article>
   </div>
   <div class="hero-ctas"><a class="btn btn-ghost" href="/projects.html">View all projects</a></div>
@@ -370,21 +388,9 @@ html:not(.motion) .home>nav{background:var(--bg);border-bottom:1px solid var(--l
   <div class="process-grid">
     <div class="process-step reveal"><h3>1. Talk</h3><p>A free 15-minute call about your business, your customers and what the site has to do.</p></div>
     <div class="process-step reveal"><h3>2. See a sample</h3><p>We design a sample homepage for your business. You look at it before paying anything.</p></div>
-    <div class="process-step reveal"><h3>3. Build</h3><p>You pay 50% and we start. You get daily updates and can ask for changes as we go.</p></div>
-    <div class="process-step reveal"><h3>4. Launch</h3><p>You approve it and pay the rest. We handle the domain, deployment and post-launch fixes.</p></div>
+    <div class="process-step reveal"><h3>3. Build</h3><p>We build the full site. You get daily updates and can ask for changes as we go.</p></div>
+    <div class="process-step reveal"><h3>4. Launch</h3><p>You approve it and it goes live. We handle the domain, deployment and post-launch fixes.</p></div>
   </div>
-</section>
-
-<!-- ═══ PRICING TERMS ═══ -->
-<section class="wrap split">
-  <div><h2>What you pay, <i>and when</i></h2><p>You get a fixed quote before any work starts.</p></div>
-  <div class="table-wrap"><table class="costs"><tbody>
-    <tr><th scope="row">Sample homepage</th><td class="amt">Free</td><td>Before you commit to anything</td></tr>
-    <tr><th scope="row">To start the build</th><td class="amt">50%</td><td>Of a fixed quote agreed up front</td></tr>
-    <tr><th scope="row">On delivery</th><td class="amt">50%</td><td>After you have reviewed and approved the site</td></tr>
-    <tr><th scope="row">Hosting and domain</th><td class="amt">₹200–500 a month</td><td>Typical range, paid directly to the provider so you own it</td></tr>
-    <tr><th scope="row">Maintenance</th><td class="amt">₹500 a month</td><td>Optional: updates, backups and small changes</td></tr>
-  </tbody></table></div>
 </section>
 
 <!-- ═══ FAQ ═══ -->
@@ -392,16 +398,20 @@ html:not(.motion) .home>nav{background:var(--bg);border-bottom:1px solid var(--l
   <h2>Questions people ask first</h2>
   <div class="faq-list">
     <details>
+      <summary>Can I get a website like one of the demos?</summary>
+      <div class="faq-answer">Yes. The demos are made-up businesses we built to show what a cafe, online shop or local store website can do. Tell us which one is closest to what you need, and we design yours with your own name, photos and products.</div>
+    </details>
+    <details>
       <summary>How much does a website from SM Builds cost?</summary>
-      <div class="faq-answer">Every project gets a fixed quote based on the number of pages and the features you need. You pay 50% to start and 50% on delivery. Hosting and a domain usually add ₹200–500 a month, paid directly to the provider.</div>
+      <div class="faq-answer">It depends on the number of pages and the features you need, so every project gets its own quote. Tell us what you need on a free 15-minute call and we send you a fixed quote before any work starts.</div>
     </details>
     <details>
       <summary>How long does it take to build a business website?</summary>
-      <div class="faq-answer">A standard 4–5 page business website takes about 7 days from the day you share your text, photos and logo. Web apps and mobile apps are scoped individually, and you get a timeline before work starts.</div>
+      <div class="faq-answer">A standard 4–5 page business website takes about 7 days from the day you share your text, photos and logo. Online shops, web apps and mobile apps are scoped individually, and you get a timeline before work starts.</div>
     </details>
     <details>
       <summary>Is the sample homepage really free?</summary>
-      <div class="faq-answer">Yes. We design a sample homepage for your business before you pay anything. If you like it, you pay 50% and we build the full site.</div>
+      <div class="faq-answer">Yes. We design a sample homepage for your business before you pay anything. If you like it, we send you a quote for the full site.</div>
     </details>
     <details>
       <summary>What do I need to have ready?</summary>
@@ -433,7 +443,7 @@ html:not(.motion) .home>nav{background:var(--bg);border-bottom:1px solid var(--l
     <form class="form" id="contact-form" action="https://wa.me/917262854580" method="get">
       <div><label for="f-name">Your name</label><input id="f-name" type="text" autocomplete="name" required></div>
       <div><label for="f-business">Business name (optional)</label><input id="f-business" type="text" autocomplete="organization"></div>
-      <div><label for="f-need">What do you need?</label><select id="f-need"><option>A website</option><option>A mobile app</option><option>AI or automation</option><option>Not sure yet</option></select></div>
+      <div><label for="f-need">What do you need?</label><select id="f-need"><option>A website</option><option>An online shop</option><option>A mobile app</option><option>AI or automation</option><option>Not sure yet</option></select></div>
       <div><label for="f-msg">Tell us a little about it</label><textarea id="f-msg" name="text" required placeholder="We run weekend treks and need a site where people can book."></textarea></div>
       <button class="btn btn-primary" type="submit" style="justify-content:center">Continue on WhatsApp</button>
       <p class="note">This opens WhatsApp with your message written. You press send.</p>
@@ -489,9 +499,9 @@ html:not(.motion) .home>nav{background:var(--bg);border-bottom:1px solid var(--l
     el.style.aspectRatio = (box[2] - box[0]) / (box[3] - box[1]);
   });
 
-  /* ---------- Cards: coastal art plus two of our own projects ---------- */
+  /* ---------- Cards: coastal art plus two of our demo websites ---------- */
   const R0 = 0, R1 = 1;
-  const art = [['b', R1, R1], ['assets/kwigo-screenshot.png', [0, .122, .347, .856]], ['a', R0, R1], ['assets/trekcaptain.png', [.104, .011, .521, .891]],
+  const art = [['b', R1, R1], ['assets/demo-pottery-phone.webp', [0, 0, 1, 1]], ['a', R0, R1], ['assets/demo-cafe.webp', [.287, 0, .713, 1]],
     ['b', R0, R0], ['b', R1, R0], ['c', R1, R0], ['c', R0, R0], ['b', R0, R1], ['a', R0, R0], ['c', R0, R1], ['c', R1, R1]];
   const cards = art.map((a, i) => {
     const el = document.createElement('div');
