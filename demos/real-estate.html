@@ -1,0 +1,597 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Saanjh: eight homes above the trees</title>
+<meta name="description" content="Demo real estate website by SM Builds: a drone flight that follows your scroll, homes you pick on the building, floor plans and visit booking.">
+<!-- Made-up project, so search engines should not list it -->
+<meta name="robots" content="noindex, follow">
+<meta name="theme-color" content="#131C17">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' fill='%23131C17'/><circle cx='16' cy='17' r='7' fill='%23FFB45E'/><path d='M0 17h32v3H0zM0 23h32v3H0z' fill='%23F4F3F1'/></svg>">
+<link rel="preload" href="https://fonts.gstatic.com/s/archivo/v25/k3kQo8UDI-1M0wlSfdnoLmvDIaI.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="real-estate/start-tall.webp" as="image" media="(max-aspect-ratio:77/100)" fetchpriority="high">
+<link rel="preload" href="real-estate/start-wide.webp" as="image" media="(min-aspect-ratio:7701/10000)" fetchpriority="high">
+<script>if(!matchMedia('(prefers-reduced-motion:reduce)').matches&&window.createImageBitmap)document.documentElement.className='motion'</script>
+<style>
+@font-face{font-family:Archivo;src:url(https://fonts.gstatic.com/s/archivo/v25/k3kQo8UDI-1M0wlSfdnoLmvDIaI.woff2) format('woff2');font-weight:100 900;font-stretch:62% 125%;font-display:swap}
+:root{--dusk:#E3EAF0;--concrete:#F4F3F1;--timber:#8E3B1F;--sun:#FFB45E;--leaf:#131C17;--ink:#17211C;--quiet:#4A5851;--line:#B9C5CC;--pad:clamp(20px,4vw,64px);--out:cubic-bezier(.22,1,.36,1)}
+*,*::before,*::after{box-sizing:border-box}
+*{margin:0}
+html{-webkit-text-size-adjust:100%;scroll-padding-top:72px}
+html.lenis,html.lenis body{height:auto}
+.lenis.lenis-smooth{scroll-behavior:auto!important}
+.lenis.lenis-stopped{overflow:hidden}
+body{font:400 17px/1.5 Archivo,system-ui,sans-serif;color:var(--ink);background:var(--leaf);-webkit-font-smoothing:antialiased;overflow-x:clip}
+h1,h2,h3{font-stretch:125%;font-weight:640;line-height:1.02;letter-spacing:-.028em;text-wrap:balance}
+p{text-wrap:pretty}
+img,svg,canvas{display:block}
+a{color:inherit}
+button,input,select{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 24px;border:0;border-radius:3px;background:var(--timber);color:#fff;font-weight:600;text-decoration:none;cursor:pointer;transition:background-color .2s}
+.btn:hover{background:#762E16}
+.btn:active{transform:translateY(1px)}
+
+/* Header */
+.top{position:fixed;inset:0 0 auto;z-index:20;height:64px;padding:0 var(--pad);display:flex;align-items:center;gap:28px;color:#fff;font-size:15px;font-weight:540;transition:color .25s,background-color .25s}
+.top a{text-decoration:none;white-space:nowrap;padding:12px 0}
+.top a:hover{text-decoration:underline;text-underline-offset:.3em;text-decoration-thickness:1px}
+.top .name{font-stretch:125%;font-weight:680;font-size:19px;letter-spacing:-.02em;margin-right:8px}
+.top nav{display:flex;gap:28px}
+.top .by{margin-left:auto}
+.top.page{color:var(--ink);background:var(--dusk)}
+
+/* The flight. Without the .motion class (reduced motion, or no script) it is one still picture with the text below it. */
+.story{position:relative;background:var(--leaf);color:#fff}
+.stage{position:relative;overflow:hidden}
+.film{position:absolute;inset:0 0 auto;height:100vh;height:100svh;overflow:hidden}
+.film img{position:absolute;width:101.2%;height:101.2%;left:-.504%;top:-.48%;max-width:none;object-fit:cover;object-position:42% 40%}
+.film canvas{position:absolute;inset:0;width:100%;height:100%;visibility:hidden}
+.film::after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(19,28,23,.5),rgba(19,28,23,0) 130px),linear-gradient(to top,rgba(19,28,23,.92),rgba(19,28,23,.74) 17%,rgba(19,28,23,.42) 31%,rgba(19,28,23,.13) 46%,rgba(19,28,23,0) 60%)}
+.cap{position:relative;padding:48px var(--pad);display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:20px clamp(32px,6vw,110px);align-items:end}
+.cap h2{font-size:clamp(36px,5.3vw,92px);max-width:11.5em}
+.cap p{font-size:clamp(17px,1.35vw,21px);line-height:1.45;max-width:25em}
+.hero{height:100vh;height:100svh;align-content:end;padding-bottom:84px;grid-template-columns:auto minmax(0,1fr);gap:20px clamp(28px,4vw,72px)}
+.hero h1{font-size:min(17.2vw,42svh);font-weight:700;letter-spacing:-.052em;line-height:.74;margin-left:-.045em;padding-bottom:.11em;white-space:nowrap}
+.hero .hint{margin-top:14px;display:flex;align-items:center;gap:10px;font-weight:600}
+.hero .hint svg{width:16px;fill:none;stroke:var(--sun);stroke-width:2}
+.go{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
+.btn.sun{background:var(--sun);color:var(--ink)}.btn.sun:hover{background:#FFC584}
+.btn.ghost{background:none;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.75)}.btn.ghost:hover{background:rgba(255,255,255,.14)}
+.bars{display:none}
+
+:root:not(.motion) .hint{display:none}
+
+.motion .story{height:700vh;height:700svh}
+.motion .stage{position:sticky;top:0;height:100vh;height:100svh}
+.motion .film{height:100%;will-change:transform;animation:arrive 2.2s var(--out) backwards}
+.motion .cap{position:absolute;left:0;right:0;bottom:0;height:auto;padding-top:0;padding-bottom:84px;pointer-events:none}
+.motion .cap>*{will-change:transform,opacity}
+.motion .cap:not(.hero)>*{opacity:0}
+.motion .cap.live{pointer-events:auto}
+.motion .hero h1 span{display:inline-block;animation:rise 1.3s var(--out) calc(.15s + var(--i)*55ms) backwards}
+.motion .hero .side>*{animation:rise2 1.1s var(--out) .75s backwards}
+.motion .hero .hint svg{animation:nudge 2.4s ease-in-out 2.2s infinite}
+.motion .bars{position:absolute;left:var(--pad);right:var(--pad);bottom:14px;display:grid;grid-template-columns:repeat(5,1fr);gap:10px}
+.bars button{height:44px;padding:0;border:0;background:none;cursor:pointer;display:grid;align-items:center}
+.bars i{display:block;height:3px;background:rgba(255,255,255,.28);overflow:hidden;transition:background-color .2s}
+.bars button:hover i{background:rgba(255,255,255,.5)}
+.bars b{display:block;height:100%;background:var(--sun);transform:scaleX(0);transform-origin:0 50%;will-change:transform}
+@keyframes arrive{from{transform:scale(1.09)}}
+@keyframes rise{from{opacity:0;transform:translateY(.4em)}}
+@keyframes rise2{from{opacity:0;transform:translateY(22px)}}
+@keyframes nudge{0%,55%,100%{transform:none}28%{transform:translateY(5px)}}
+
+/* The page slides up over the pinned film */
+main>section:not(.story){position:relative;z-index:2}
+.motion #homes{margin-top:-100vh;margin-top:-100svh}
+.wrap{max-width:1720px;margin:0 auto;padding:clamp(72px,9vw,136px) var(--pad)}
+section h2{font-size:clamp(36px,4.6vw,76px)}
+
+/* Choose a home */
+#homes{background:var(--dusk)}
+.lead{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:16px clamp(28px,4vw,72px);align-items:end;margin-bottom:clamp(28px,3.4vw,52px)}
+.lead p{max-width:30em;color:var(--quiet);font-size:18px}
+.pick{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:32px clamp(28px,4vw,72px);align-items:start}
+.bld{position:relative;aspect-ratio:990/720;background:#2A3230;overflow:hidden}
+.bld img,.bld svg{position:absolute;inset:0;width:100%;height:100%}
+.bld path{fill:var(--sun);fill-opacity:0;stroke:#fff;stroke-width:2.5;stroke-opacity:0;stroke-linejoin:round;cursor:pointer;transition:fill-opacity .3s,stroke-opacity .3s}
+.bld path:hover{fill-opacity:.2;stroke-opacity:.9}
+.bld path.on{fill-opacity:.4;stroke-opacity:1}
+.bld .tag{position:absolute;left:0;top:0;padding:.28em .6em;background:var(--ink);color:#fff;font-stretch:125%;font-weight:640;font-size:clamp(14px,1.3vw,19px);line-height:1.2;pointer-events:none;transition:transform .55s var(--out);will-change:transform}
+.wings{display:grid;gap:10px;margin-top:18px}
+.wing{display:grid;grid-template-columns:8.6em repeat(4,minmax(0,1fr));gap:8px;align-items:center;border:0;padding:0}
+.wing span{font-weight:600;line-height:1.25}
+.wing small{display:block;font-size:15px;font-weight:400;color:var(--quiet)}
+.wing button{min-height:54px;padding:6px 4px;border:1.5px solid var(--line);border-radius:3px;background:var(--concrete);font-weight:640;line-height:1.15;cursor:pointer;transition:background-color .2s,border-color .2s,color .2s}
+.wing button small{font-size:13px}
+.wing button:hover{border-color:var(--ink)}
+.wing button.sold{background:none;color:var(--quiet)}
+.wing button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
+.wing button[aria-pressed=true] small{color:#D4DCD7}
+.home h3{font-size:clamp(34px,3.2vw,52px);display:flex;flex-wrap:wrap;align-items:baseline;gap:.1em .5em}
+.home h3 small{font-size:17px;font-weight:600;font-stretch:100%;letter-spacing:0;color:var(--timber)}
+.home h3 small.sold{color:var(--quiet)}
+.home p{margin-top:12px;color:var(--quiet);max-width:34em}
+.home dl{display:grid;grid-template-columns:repeat(3,auto);justify-content:space-between;gap:12px 20px;margin:22px 0;padding:16px 0;border:solid var(--line);border-width:1.5px 0}
+.home dt{font-size:15px;color:var(--quiet)}
+.home dd{margin:2px 0 0;font-weight:640;font-size:19px}
+.plan{width:100%;height:auto;aspect-ratio:48.8/37.8}
+.plan .room{fill:var(--concrete);stroke:var(--ink);stroke-width:.42;stroke-linejoin:miter}
+.plan .gap{stroke:var(--concrete);stroke-width:.6}
+.plan .win{stroke:#fff;stroke-width:.2}
+.plan .deck{fill:#E2C3AE;stroke:var(--ink);stroke-width:.16}
+.plan .board{stroke:#B98061;stroke-width:.09}
+.plan .fur{fill:none;stroke:#8E9A94;stroke-width:.14}
+.plan .pot{fill:#4E6B45}
+.plan text{font-size:1.42px;font-weight:620;font-stretch:82%;text-anchor:middle;fill:var(--ink)}
+.plan text .d{font-weight:420;fill:var(--quiet)}
+.home .btn{width:100%;margin-top:22px}
+.swap{animation:swap .5s var(--out)}
+@keyframes swap{from{opacity:0;transform:translateY(10px)}}
+
+/* Materials */
+#made{background:var(--leaf);color:#fff}
+#made h2{margin-bottom:clamp(32px,4vw,64px)}
+.mats{display:grid;grid-template-columns:1400fr 650fr 875fr;gap:40px clamp(20px,2.5vw,44px)}
+.pic{overflow:hidden;aspect-ratio:var(--r)}
+.pic img{width:100%;height:100%;object-fit:cover}
+.mats h3{font-size:clamp(22px,1.9vw,30px);letter-spacing:-.02em;margin:20px 0 8px}
+.mats p{color:#C6D0CA;max-width:33em}
+@supports (animation-timeline:view()){@media (prefers-reduced-motion:no-preference){
+  .pic img{animation:drift linear both;animation-timeline:view()}
+  @keyframes drift{from{transform:scale(1.1) translateY(-3.5%)}to{transform:scale(1.1) translateY(3.5%)}}
+}}
+
+/* Visit */
+#visit{background:var(--concrete)}
+.visit{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:48px clamp(28px,4vw,72px);align-items:start}
+.visit h2+p{margin:20px 0 34px;font-size:18px;color:var(--quiet);max-width:34em}
+fieldset{border:0;padding:0;min-width:0}
+legend,.lab{display:block;padding:0;margin-bottom:10px;font-weight:640}
+.row{margin-bottom:28px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips label{position:relative;cursor:pointer}
+.chips input{position:absolute;inset:0;opacity:0;width:100%;height:100%;margin:0;cursor:pointer}
+.chips span{display:block;min-height:50px;padding:6px 16px;border:1.5px solid var(--line);border-radius:3px;background:#fff;font-weight:600;line-height:1.25;transition:background-color .2s,border-color .2s,color .2s}
+.chips small{display:block;font-size:14px;font-weight:400;color:var(--quiet);transition:color .2s}
+.chips label:hover span{border-color:var(--ink)}
+.chips :checked+span{background:var(--ink);border-color:var(--ink);color:#fff}
+.chips :checked+span small{color:#D4DCD7}
+.chips :focus-visible+span{outline:3px solid var(--timber);outline-offset:2px}
+.field{width:100%;max-width:420px;height:52px;padding:0 14px;border:1.5px solid #8C9A93;border-radius:3px;background:#fff;font-size:17px}
+.field[aria-invalid=true]{border-color:#B3261E}
+.err{color:#B3261E;font-weight:600;margin-top:8px}
+.sun-note{margin-top:12px;color:var(--quiet)}
+.msg h3{font-size:24px;letter-spacing:-.02em}
+.msg blockquote{margin:16px 0 18px;padding:18px 20px;background:#DCEFD6;border-radius:3px 14px 14px 14px;white-space:pre-line;line-height:1.5}
+.msg .done{margin-top:16px;font-weight:600}
+.msg .btn{width:100%}
+.near{margin-top:40px}
+.near table{width:100%;margin-top:12px;border-collapse:collapse}
+.near td{padding:11px 0;border-top:1.5px solid var(--line)}
+.near td+td{text-align:right;font-weight:600}
+.near caption{caption-side:bottom;text-align:left;padding-top:10px;border-top:1.5px solid var(--line);font-size:15px;color:var(--quiet)}
+
+footer{position:relative;z-index:2;background:var(--leaf);color:#C6D0CA}
+footer .wrap{padding-top:56px;padding-bottom:48px;display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:24px clamp(28px,4vw,72px)}
+footer p{max-width:40em}
+footer strong{color:#fff}
+footer .links{display:flex;flex-wrap:wrap;gap:6px 28px;align-content:start}
+footer .links a{color:#fff;padding:8px 0;text-underline-offset:.3em}
+
+@media (max-width:860px){
+  .top{height:58px;gap:18px;font-size:14px}
+  .top nav{display:none}
+  .cap,.lead,.pick,.mats,.visit,footer .wrap{grid-template-columns:minmax(0,1fr)}
+  .motion .story{height:620vh;height:620svh}
+  .cap{gap:14px}
+  .cap h2{font-size:clamp(34px,9.6vw,64px)}
+  .hero h1{font-size:min(23.4vw,30svh)}
+  .hero .side{display:grid;gap:0}
+  .motion .cap,.hero{padding-bottom:calc(72px + env(safe-area-inset-bottom))}
+  .motion .bars{bottom:calc(10px + env(safe-area-inset-bottom));gap:6px}
+  .film::after{background:linear-gradient(rgba(19,28,23,.5),rgba(19,28,23,0) 110px),linear-gradient(to top,rgba(19,28,23,.94),rgba(19,28,23,.78) 20%,rgba(19,28,23,.46) 37%,rgba(19,28,23,.14) 54%,rgba(19,28,23,0) 68%)}
+  .bld{margin:0 calc(var(--pad)*-1)}
+  .wing{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .wing>span{grid-column:1/-1;margin-top:6px}
+  .wing>span small{display:inline;margin-left:.4em}
+  .pic{aspect-ratio:4/3}
+  .plan text{font-size:1.56px;font-stretch:76%}
+}
+@media (min-width:861px) and (max-width:1100px){
+  .wing{grid-template-columns:repeat(4,minmax(0,1fr))}.wing>span{grid-column:1/-1}.wing>span small{display:inline;margin-left:.4em}
+  .home dl{grid-template-columns:repeat(2,auto)}
+}
+@media (max-width:860px) and (max-height:700px){.cap h2{font-size:min(8.8vw,44px)}.cap p{font-size:16px}.film::after{background:linear-gradient(rgba(19,28,23,.5),rgba(19,28,23,0) 100px),linear-gradient(to top,rgba(19,28,23,.95),rgba(19,28,23,.82) 30%,rgba(19,28,23,.55) 52%,rgba(19,28,23,.2) 68%,rgba(19,28,23,0) 80%)}}
+@media (max-width:370px){.top .name{display:none}.top .by{margin-left:0}.top .like{margin-left:auto}}
+@media (max-height:520px) and (min-width:560px){.cap{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:20px 32px}.hero{grid-template-columns:auto minmax(0,1fr)}.cap h2{font-size:clamp(28px,9svh,44px)}.cap p{font-size:16px}.hero h1{font-size:min(15vw,38svh)}.motion .cap{padding-bottom:52px}.motion .bars{bottom:2px}.go{margin-top:12px}.go .btn{min-height:44px;padding:0 16px}}
+</style>
+</head>
+<body>
+<header class="top">
+  <a class="name" href="#top">Saanjh</a>
+  <nav aria-label="Page"><a href="#homes">Homes</a><a href="#made">Materials</a><a href="#visit">Visit</a></nav>
+  <a class="by" href="/projects.html">Demo by SM Builds</a>
+  <a class="like" href="/#contact">Get one like this</a>
+</header>
+
+<main>
+<section class="story" id="top">
+  <div class="stage">
+    <div class="film">
+      <picture><source media="(max-aspect-ratio:77/100)" srcset="real-estate/start-tall.webp" width="560" height="720"><img src="real-estate/start-wide.webp" width="1280" height="720" alt="Two concrete and timber apartment wings above the treetops at sunset, with plants on every balcony" fetchpriority="high"></picture>
+      <canvas aria-hidden="true"></canvas>
+    </div>
+    <div class="cap hero live" data-at="-1 -1 .035 .11">
+      <h1 aria-label="Saanjh"><span aria-hidden="true" style="--i:0">S</span><span aria-hidden="true" style="--i:1">a</span><span aria-hidden="true" style="--i:2">a</span><span aria-hidden="true" style="--i:3">n</span><span aria-hidden="true" style="--i:4">j</span><span aria-hidden="true" style="--i:5">h</span></h1>
+      <div class="side"><p>Eight homes above the trees, facing the evening sun.</p><p class="hint">Scroll to fly in <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v11M3 8.5 8 13.5 13 8.5"/></svg></p></div>
+    </div>
+    <div class="cap" data-at=".13 .18 .29 .34">
+      <h2>Two homes on each floor</h2>
+      <p>One in each wing. The lift and stairs sit in the glass link between them, so no two homes share a wall.</p>
+    </div>
+    <div class="cap" data-at=".355 .405 .51 .56">
+      <h2>Planters built into every balcony</h2>
+      <p>Each one has its own drip line, so the plants get water even when you are away.</p>
+    </div>
+    <div class="cap" data-at=".575 .625 .73 .78">
+      <h2>Living rooms that face west</h2>
+      <p>The floors reach out past the glass. They shade it through the hot part of the day and let the low evening sun in.</p>
+    </div>
+    <div class="cap end" data-at=".795 .845 2 3">
+      <h2>Which floor would you pick?</h2>
+      <div><p>Choose a home on the building, see its plan, then come and stand in it at sunset.</p>
+      <div class="go"><a class="btn sun" href="#homes">Choose a home</a><a class="btn ghost" href="#visit">Book a visit</a></div></div>
+    </div>
+    <div class="bars" role="group" aria-label="Parts of the flight"></div>
+  </div>
+</section>
+
+<section id="homes">
+  <div class="wrap">
+    <div class="lead"><h2>Choose a home</h2><p>Tap a floor on the building, or use the list below it. <span id="left"></span></p></div>
+    <div class="pick">
+      <div>
+        <div class="bld"><img src="real-estate/building.webp" width="1485" height="1080" loading="lazy" alt="The two wings of Saanjh. Wing A is on the left and wing B is on the right, with four floors each."><svg viewBox="30 0 990 720" preserveAspectRatio="none" aria-hidden="true"></svg><span class="tag" aria-hidden="true"></span></div>
+        <div class="wings"></div>
+      </div>
+      <div class="home" aria-live="polite"></div>
+    </div>
+  </div>
+</section>
+
+<section id="made">
+  <div class="wrap">
+    <h2>What it is made of</h2>
+    <div class="mats">
+      <figure><div class="pic" style="--r:1400/900"><img src="real-estate/leaf.webp" width="1400" height="900" loading="lazy" alt="Timber planters full of broad green leaves on two balconies, with lit living rooms behind"></div><figcaption><h3>Leaf</h3><p>Broad-leaf plants that do well in full sun and in heavy rain. They screen the balcony from the road without a wall.</p></figcaption></figure>
+      <figure><div class="pic" style="--r:650/900"><img src="real-estate/timber.webp" width="650" height="975" loading="lazy" alt="Red-brown timber boards on the outside wall, between two concrete floors"></div><figcaption><h3>Timber</h3><p>The same red-brown boards cover the outside walls and the balcony ceilings.</p></figcaption></figure>
+      <figure><div class="pic" style="--r:875/900"><img src="real-estate/concrete.webp" width="875" height="962" loading="lazy" alt="A bare concrete frame around a top-floor balcony"></div><figcaption><h3>Concrete</h3><p>Left bare, with no paint to peel in the monsoon.</p></figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section id="visit">
+  <div class="wrap">
+    <form class="visit" novalidate>
+      <div>
+        <h2>Come at sunset</h2>
+        <p>That is when the homes look their best. Pick a day and we will tell you when the sun goes down.</p>
+        <fieldset class="row"><legend>Day</legend><div class="chips" id="days"></div></fieldset>
+        <fieldset class="row"><legend>Time</legend><div class="chips" id="times"></div><p class="sun-note" id="sunset" aria-live="polite"></p></fieldset>
+        <div class="row"><label class="lab" for="which">Home</label><select class="field" id="which"></select></div>
+        <div class="row"><label class="lab" for="who">Your name</label><input class="field" id="who" autocomplete="name" maxlength="60" aria-describedby="who-err"><p class="err" id="who-err" hidden>Please type your name.</p></div>
+      </div>
+      <div class="msg">
+        <h3>Your message</h3>
+        <blockquote id="text"></blockquote>
+        <button class="btn">Send on WhatsApp</button>
+        <p class="done" role="status"></p>
+        <div class="near"><h3>Close by</h3><table><caption>Sample times, for this demo only.</caption><tbody><tr><td>School</td><td>6 min drive</td></tr><tr><td>Metro station</td><td>8 min walk</td></tr><tr><td>Hospital</td><td>10 min drive</td></tr><tr><td>IT park</td><td>20 min drive</td></tr></tbody></table></div>
+      </div>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer><div class="wrap">
+  <p><strong>Saanjh is not a real project.</strong> It is a demo website by SM Builds. The name, homes and sizes are made up, and the film is computer generated. On a real project, the MahaRERA number and QR code go here.</p>
+  <div class="links"><a href="/projects.html">More demo websites</a><a href="/#contact">Get one like this</a></div>
+</div></footer>
+
+<script src="real-estate/lenis.min.js" defer></script>
+<script type="module">
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const motion = document.documentElement.classList.contains('motion');
+const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+const ease = t => (t = clamp(t), t * t * (3 - 2 * t));
+
+/* ---------- Smooth scrolling ---------- */
+const lenis = motion && window.Lenis ? new Lenis({ lerp: .09, wheelMultiplier: .95, smoothWheel: true, syncTouch: false }) : null;
+function glide(to, offset = 0) {
+  const y = typeof to === 'number' ? to : to.getBoundingClientRect().top + scrollY + offset;
+  if (!lenis) return scrollTo({ top: y, behavior: motion ? 'smooth' : 'auto' });
+  const screens = Math.abs(y - scrollY) / innerHeight;
+  lenis.scrollTo(y, { duration: clamp(.9 + screens * .34, 1, 3.4), easing: t => t < .5 ? 4 * t ** 3 : 1 - (2 - 2 * t) ** 3 / 2 });
+}
+addEventListener('click', e => {
+  const a = e.target.closest('a[href^="#"]');
+  if (!a || e.metaKey || e.ctrlKey || e.shiftKey) return;
+  e.preventDefault();
+  const el = $(a.hash);
+  glide(a.hash === '#top' ? 0 : el);
+  history.replaceState(null, '', a.hash === '#top' ? location.pathname : a.hash);
+  el.tabIndex = -1; el.style.outline = 'none'; el.focus({ preventScroll: true });
+});
+
+/* ---------- The flight ---------- */
+const head = $('.top'), story = $('.story'), stage = $('.stage');
+if (motion) {
+  const canvas = $('canvas'), ctx = canvas.getContext('2d', { alpha: false });
+  const FILM = { wide: { src: 'real-estate/flight-wide.bin', mid: 640, w: 1280 }, tall: { src: 'real-estate/flight-tall.bin', mid: 470, w: 560 } };
+  const H = 720, LAST = 189, thrifty = navigator.connection?.saveData || /2g|3g/.test(navigator.connection?.effectiveType || '');
+  let kind, film, list = [], cam = null, stop, busy = 0, fresh = false;
+
+  /* One file holds every frame, ordered coarse to fine, so the whole flight works after the first 25 frames. */
+  async function load(k) {
+    stop?.abort(); stop = new AbortController();
+    const my = stop; list.forEach(f => f.bmp?.close?.()); list = []; cam = null; kind = k; film = FILM[k];
+    const still = $('.film img');
+    still.decode().then(() => my === stop && list.every(f => f.n) && add({ n: 0, bmp: still, keep: true }), () => {});
+    try {
+      const res = await fetch(film.src, { signal: my.signal }), reader = res.body.getReader();
+      if (!res.ok) return;
+      let buf = new Uint8Array(1 << 16), got = 0, start = 0, size, num, n = 0, at = 0;
+      for (;;) {
+        const { done, value } = await reader.read();
+        if (done || my !== stop) break;
+        if (got + value.length > buf.length) { const b = new Uint8Array(Math.max(buf.length * 2, got + value.length)); b.set(buf.subarray(0, got)); buf = b; }
+        buf.set(value, got); got += value.length;
+        if (!start && got >= 8) {
+          const [frames, path] = new Uint32Array(buf.buffer, 0, 2), len = 8 + frames * 8 + path * 12;
+          if (got < len) continue;
+          size = new Uint32Array(buf.slice(8, 8 + frames * 4).buffer); num = new Uint32Array(buf.slice(8 + frames * 4, 8 + frames * 8).buffer);
+          cam = new Float32Array(buf.slice(8 + frames * 8, len).buffer); start = at = len;
+          const all = new Uint8Array(len + size.reduce((a, b) => a + b, 0)); all.set(buf.subarray(0, got)); buf = all;
+        }
+        while (start && n < size.length && at + size[n] <= got) {
+          add({ n: num[n], blob: new Blob([buf.subarray(at, at + size[n])], { type: 'image/webp' }), keep: num[n] % 8 === 0 || num[n] === LAST });
+          at += size[n++];
+        }
+        if (thrifty && n >= 40) { my.abort(); break; }
+      }
+    } catch (e) { if (e.name !== 'AbortError') console.warn('The film did not load, so the first picture stays.', e.message); }
+  }
+  function add(f) {
+    const same = list.findIndex(x => x.n === f.n);
+    if (same >= 0) { f.bmp = list[same].bmp; list[same] = f; } else { list.push(f); list.sort((a, b) => a.n - b.n); }
+    fresh = true; wake(); pump();
+  }
+
+  /* Only frames near the playhead stay decoded, plus every eighth one as a safety net. */
+  let play = 0, speed = 0;
+  const AHEAD = matchMedia('(pointer:coarse)').matches ? 22 : 28;
+  function cost(f) {
+    const aim = play + clamp(speed * .12, -14, 14), d = (f.n - aim) * (speed < -.5 ? -1 : 1);
+    return d >= 0 ? d : -d * 1.9;
+  }
+  function pump() {
+    while (busy < 4) {
+      let best = null, low = 1e9;
+      for (const f of list) {
+        if (f.bmp || f.wait || !f.blob) continue;
+        const c = cost(f), v = c <= AHEAD ? c : f.keep ? 100 + c : 1e9;
+        if (v < low) { low = v; best = f; }
+      }
+      if (!best) break;
+      const f = best, mine = list; f.wait = true; busy++;
+      createImageBitmap(f.blob).then(b => { if (mine === list) { f.bmp = b; fresh = true; wake(); } else b.close(); }, () => { f.blob = null; })
+        .finally(() => { f.wait = false; busy--; pump(); });
+    }
+    for (const f of list) if (f.bmp && !f.keep && cost(f) > AHEAD * 1.6) { f.bmp.close(); f.bmp = null; }
+  }
+
+  /* Camera position at any moment of the film, also between two frames */
+  const eye = [1, 0, 0];
+  function look(t) {
+    if (!cam) return;
+    const i = Math.min(LAST - 1, t | 0), u = t - i;
+    for (let k = 0; k < 3; k++) eye[k] = cam[i * 3 + k] * (1 - u) + cam[i * 3 + 3 + k] * u;
+  }
+  let W = 0, HH = 0, cw = 0, ch = 0;
+  /* Moves frame f to where the camera is now, so neighbouring frames line up before they blend */
+  function put(f, alpha, px) {
+    const i = f.n * 3, s = cam ? eye[0] / cam[i] : 1;
+    const x = cam ? film.mid * (1 - s) + eye[1] - s * cam[i + 1] : 0, y = cam ? 360 * (1 - s) + eye[2] - s * cam[i + 2] : 0;
+    const k = Math.max(cw / film.w, ch / H) * 1.012, ox = (cw - film.w * k) * px, oy = (ch - H * k) * .4;
+    ctx.globalAlpha = alpha;
+    ctx.drawImage(f.bmp, ox + x * k, oy + y * k, film.w * s * k, H * s * k);
+  }
+  function draw(q) {
+    let a = null, b = null;
+    for (const f of list) if (f.bmp) { if (f.n <= play) a = f; else { b = f; break; } }
+    if (!a && !b) return;
+    look(play);
+    const px = .42 + (kind === 'tall' ? .37 : .12) * ease(q * 1.1);
+    put(a || b, 1, px);
+    if (a && b && b.n - play <= 8) { const m = (play - a.n) / (b.n - a.n); if (m > .004) put(b, m, px); }
+    if (canvas.style.visibility !== 'visible') canvas.style.visibility = 'visible';
+  }
+
+  /* Layout is measured once and on resize, never while scrolling */
+  let range = 1;
+  function measure() {
+    W = stage.clientWidth; HH = stage.clientHeight; range = story.offsetHeight - HH;
+    const want = W / HH <= .77 ? 'tall' : 'wide';
+    if (want !== kind) load(want);
+    const k = Math.max(W / film.w, HH / H), r = clamp(Math.min(devicePixelRatio, 1.5 / k), .75, 2);
+    const w = Math.round(W * r), h = Math.round(HH * r);
+    if (w !== cw || h !== ch) { cw = canvas.width = w; ch = canvas.height = h; }
+    fresh = true; wake();
+  }
+
+  /* Captions and the five progress bars follow the same eased position as the film. Their times run from 0 to 1, where 1 is when the next section starts to slide over. */
+  const caps = $$('.cap').map(el => ({ el, at: el.dataset.at.split(' ').map(Number), kids: [...el.children], was: [] }));
+  const marks = [0, .12, .345, .565, .785, 1], bars = $('.bars');
+  bars.innerHTML = ['Start', ...$$('.cap h2').map(h => h.textContent)].map(t => `<button type="button"><i><b></b></i><span class="sr">${t}</span></button>`).join('');
+  const fills = $$('b', bars), stops = [0, .235, .457, .677, .95];
+  $$('button', bars).forEach((b, i) => b.onclick = () => glide(Math.round(stops[i] * (range - HH))));
+  $('.end').addEventListener('focusin', () => cur * range < (range - HH) * .85 && glide((range - HH) * .95));
+  function words(q) {
+    for (const c of caps) {
+      const [a, b, d, e] = c.at; let on = false;
+      c.kids.forEach((kid, i) => {
+        const l = i * .012, inn = a < 0 ? 1 : ease((q - a - l) / (b - a)), out = ease((q - d - l * .5) / (e - d)), o = inn * (1 - out), key = o < .002 ? 0 : o;
+        if (o > .5) on = true;
+        if (c.was[i] === key && (key === 0 || key === 1)) return;
+        c.was[i] = key;
+        kid.style.opacity = key.toFixed(3);
+        kid.style.transform = `translate3d(0,${((1 - inn) * 46 - out * 46).toFixed(2)}px,0)`;
+      });
+      if (c.on !== on) c.el.classList.toggle('live', c.on = on);
+    }
+    fills.forEach((f, i) => { const v = clamp((q - marks[i]) / (marks[i + 1] - marks[i])); if (f.v !== v) { f.v = v; f.style.transform = `scaleX(${v.toFixed(4)})`; } });
+  }
+
+  let cur = -1, then = 0, seen = true, going = false;
+  function tick(t) {
+    const dt = Math.min(.05, (t - then) / 1000 || .016); then = t;
+    lenis?.raf(t);
+    const y = lenis ? lenis.animatedScroll : scrollY;
+    if (seen) {
+      const goal = clamp(y / range), prev = cur;
+      cur = cur < 0 ? goal : cur + (goal - cur) * (1 - Math.exp(-dt * (lenis && !lenis.isTouching ? 17 : 14)));
+      if (Math.abs(goal - cur) < 2e-5) cur = goal;
+      const moved = cur !== prev;
+      if (moved || fresh) {
+        speed = prev < 0 ? 0 : (cur - prev) * LAST / dt; play = cur * LAST; fresh = false;
+        draw(cur);
+        if (moved) { words(cur * range / (range - HH)); pump(); }
+      }
+      head.classList.toggle('page', y > range - 40);
+    }
+    going = !!lenis || seen && cur !== clamp(y / range);
+    if (going) requestAnimationFrame(tick);
+  }
+  function wake() { if (!going) { going = true; then = 0; requestAnimationFrame(tick); } }
+  new IntersectionObserver(([e]) => { seen = e.isIntersecting; if (!seen) head.classList.add('page'); wake(); }).observe(stage);
+  addEventListener('scroll', wake, { passive: true });
+  new ResizeObserver(measure).observe(stage);
+  measure();
+} else {
+  const f = () => head.classList.toggle('page', $('#homes').getBoundingClientRect().top < 40);
+  addEventListener('scroll', f, { passive: true }); requestAnimationFrame(f);
+}
+
+/* ---------- Choose a home ---------- */
+const SHAPE = {
+  A4: '149,0 360,0 583,65 583,88 558,103 558,165 600,192 596,219 164,132 68,281 68,252 75,172',
+  A3: '164,132 596,219 559,233 559,326 599,336 599,359 146,316 146,290 82,345 82,262',
+  A2: '146,316 599,359 580,386 580,470 599,484 599,508 135,519 51,496 51,480 62,385 59,372 146,292',
+  A1: '135,519 599,508 582,530 582,622 600,632 600,660 305,698 345,665 150,600 62,640 66,505',
+  B4: '698,176 791,150 980,204 982,310 793,274 701,296',
+  B3: '701,297 793,274 982,310 910,322 910,350 989,370 997,390 997,401 800,387 700,395',
+  B2: '700,395 800,387 995,390 1001,495 805,498 700,496',
+  B1: '700,497 805,498 915,497 915,560 1005,572 1002,582 807,611 767,605 700,587'
+};
+const SOLD = ['A2', 'B2', 'B4'], NTH = ['', 'First', 'Second', 'Third', 'Fourth'];
+const VIEW = ['', 'Just above the garden, with leaves right outside the glass.', 'In among the treetops, so the evening light comes through the leaves.', 'Level with the top of the trees, with a clear view of the sunset.', 'The top floor. Open sky, and no one above you.'];
+const TYPE = {
+  A: { bhk: '3 BHK', w: 48, h: 30, deck: 7, carpet: '1,360 sq ft', balcony: '330 sq ft',
+    rooms: [
+      ['Bedroom 3', '14 × 10 ft', '0,0 14,0 14,10 0,10', 10.2, 4.8], ['Bath', '', '14,0 20,0 20,6 14,6', 17, 3.4], ['Utility', '', '20,0 26,0 26,6 20,6', 23, 3.4],
+      ['Bath', '', '17.5,6 26,6 26,13 17.5,13', 21.8, 9.9], ['', '', '14,6 17.5,6 17.5,13 26,13 26,17 14,17'],
+      ['Bath', '', '0,10 8,10 8,16 0,16', 4, 13.4], ['Dressing', '', '8,10 14,10 14,16 8,16', 11, 13.4],
+      ['Main bedroom', '14 × 14 ft', '0,16 14,16 14,30 0,30', 7, 27], ['Bedroom 2', '12 × 13 ft', '14,17 26,17 26,30 14,30', 20, 27.2],
+      ['Kitchen', '12 × 13 ft', '26,0 38,0 38,13 26,13', 32, 7], ['Entry', '', '38,0 48,0 48,8 38,8', 43, 4.4],
+      ['Living and dining', '22 × 17 ft', '38,8 48,8 48,30 26,30 26,13 38,13', 37, 17.2]],
+    gaps: ['41,0 44.5,0', '40,8 46,8', '29,13 35.5,13', '26,1.6 26,4.4', '26,13.8 26,16.3', '20,13 22.6,13', '14,7 14,9.6', '14,2 14,4.4', '14,12 14,14.8', '8,11.6 8,14', '9.6,16 12.4,16', '22,17 25,17'],
+    wins: ['3,0 9,0', '16,0 18.4,0', '29,0 35,0', '0,3 0,7', '0,20 0,26', '48,14 48,27', '28,30 46,30', '2,30 12,30', '16,30 24,30'],
+    fur: ['3.6,18 6.8,6.4', '3.6,18 6.8,1.4', '17,18.6 5.6,5.8', '17,18.6 5.6,1.4', '.9,2.3 6,5.2', '.9,2.3 1.4,5.2', '26.8,.9 2,10.4', '28.8,.9 8,2', '40,22 6.6,2.6', '44,24.6 2.6,4', '39.4,25.4 3.2,2', '28.6,22.4 6.6,3.2', '29.2,21.2 1.4,1', '31.2,21.2 1.4,1', '33.2,21.2 1.4,1', '29.2,25.8 1.4,1', '31.2,25.8 1.4,1', '33.2,25.8 1.4,1'] },
+  B: { bhk: '2 BHK', w: 34, h: 28, deck: 6, carpet: '890 sq ft', balcony: '200 sq ft',
+    rooms: [
+      ['Entry', '', '0,0 8,0 8,8 0,8', 4, 4.4], ['Kitchen', '10 × 11 ft', '8,0 18,0 18,11 8,11', 14.3, 6], ['Bath', '', '18,0 23,0 23,6 18,6', 20.5, 3.4],
+      ['Bedroom 2', '11 × 11 ft', '23,0 34,0 34,11 23,11', 28.7, 8.6], ['', '', '18,6 23,6 23,11 25,11 25,15.5 20,15.5 20,11 18,11'], ['Bath', '', '25,11 34,11 34,15.5 25,15.5', 29.5, 13.7],
+      ['Main bedroom', '14 × 12.5 ft', '20,15.5 34,15.5 34,28 20,28', 27, 25.4], ['Living and dining', '20 × 17 ft', '0,8 8,8 8,11 20,11 20,28 0,28', 10, 14.8]],
+    gaps: ['2.4,0 5.8,0', '2,8 7,8', '10,11 16,11', '20,12 20,14.8', '19.4,6 21.8,6', '23,7.6 23,10.4', '28.2,15.5 30.6,15.5', '21,15.5 23.8,15.5'],
+    wins: ['10,0 16,0', '19.5,0 21.5,0', '26,0 32,0', '34,3 34,8', '34,18 34,25', '0,14 0,25', '2,28 18,28', '22.5,28 32,28'],
+    fur: ['25.6,1.2 5.6,5.4', '25.6,1.2 5.6,1.4', '24.4,16.6 5.8,5.8', '24.4,16.6 5.8,1.4', '8.8,.9 2,9', '10.8,.9 6.4,2', '1.2,20.6 2.6,6.4', '5.4,22.2 2,3.2', '11.6,21 5.6,3', '12.2,19.8 1.4,1', '14.8,19.8 1.4,1', '12.2,24.4 1.4,1', '14.8,24.4 1.4,1'] }
+};
+const free = id => !SOLD.includes(id), ids = Object.keys(SHAPE), open = ids.filter(free);
+function plan(t) {
+  const seg = (c, s) => { const [a, b] = s.split(' ').map(p => p.split(',')); return `<line class="${c}" x1="${a[0]}" y1="${a[1]}" x2="${b[0]}" y2="${b[1]}"/>`; };
+  const box = (c, s) => { const [a, b] = s.split(' ').map(p => p.split(',')); return `<rect class="${c}" x="${a[0]}" y="${a[1]}" width="${b[0]}" height="${b[1]}" rx=".2"/>`; };
+  const end = t.h + t.deck; let o = `<rect class="deck" x="0" y="${t.h}" width="${t.w}" height="${t.deck}"/>`;
+  for (let y = t.h + 1; y < end; y++) o += seg('board', `0,${y} ${t.w},${y}`);
+  for (let x = 1; x < t.w - 8; x += t.w / 3) o += box('pot', `${x.toFixed(1)},${end - 1.9} ${(t.w / 3 - 3).toFixed(1)},1.3`);
+  o += t.rooms.map(r => `<polygon class="room" points="${r[2]}"/>`).join('') + t.gaps.map(s => seg('gap', s)).join('') + t.wins.map(s => seg('win', s)).join('') + t.fur.map(s => box('fur', s)).join('');
+  o += t.rooms.filter(r => r[0]).map(r => `<text x="${r[3]}" y="${r[4]}">${r[0]}${r[1] ? `<tspan class="d" x="${r[3]}" dy="1.75">${r[1]}</tspan>` : ''}</text>`).join('');
+  o += `<text x="${t.w / 2}" y="${t.h + 2.9}">Balcony</text>`;
+  return `<svg class="plan" viewBox="-.4 -.4 ${t.w + .8} ${end + .8}" preserveAspectRatio="xMinYMid" role="img" aria-label="Floor plan: ${t.rooms.filter(r => r[0]).map(r => r[0] + (r[1] ? ' ' + r[1] : '')).join(', ')}, balcony">${o}</svg>`;
+}
+const svg = $('.bld svg'), tag = $('.tag'), panel = $('.home'), which = $('#which');
+svg.innerHTML = ids.map(id => `<path data-id="${id}" d="M${SHAPE[id].replace(/ /g, 'L')}Z"/>`).join('');
+$('.wings').innerHTML = ['A', 'B'].map(w => `<div class="wing" role="group" aria-label="Wing ${w}"><span>Wing ${w} <small>${TYPE[w].bhk}</small></span>${[1, 2, 3, 4].map(n => `<button type="button" data-id="${w + n}" class="${free(w + n) ? '' : 'sold'}">${w + n}<small>${free(w + n) ? 'Available' : 'Booked'}</small></button>`).join('')}</div>`).join('');
+$('#left').textContent = `${open.length} of the ${ids.length} are still available.`;
+which.innerHTML = open.map(id => `<option value="${id}">${id}, ${TYPE[id[0]].bhk}, ${NTH[id[1]].toLowerCase()} floor</option>`).join('');
+let now;
+function choose(id, say = true) {
+  if (id === now) return; now = id;
+  const t = TYPE[id[0]], n = +id[1], ok = free(id);
+  $$('path', svg).forEach(p => p.classList.toggle('on', p.dataset.id === id));
+  $$('.wing button').forEach(b => b.setAttribute('aria-pressed', b.dataset.id === id));
+  pin();
+  panel.innerHTML = `<div class="${say ? 'swap' : ''}"><h3>Home ${id} <small class="${ok ? '' : 'sold'}">${ok ? 'Available' : 'Booked'}</small></h3><p>${VIEW[n]}</p>
+    <dl><div><dt>${NTH[n]} floor</dt><dd>${t.bhk}</dd></div><div><dt>Carpet area</dt><dd>${t.carpet}</dd></div><div><dt>Balcony</dt><dd>${t.balcony}</dd></div></dl>
+    ${plan(t)}<button type="button" class="btn">${ok ? `Visit home ${id}` : `Show an available ${t.bhk}`}</button></div>`;
+  $('.btn', panel).onclick = () => {
+    if (!ok) return choose(open.find(x => x[0] === id[0]));
+    which.value = id; write(); glide($('#visit'));
+  };
+  if (ok) { which.value = id; write(); }
+}
+function pin() {
+  const r = $(`path[data-id=${now}]`, svg).getBBox(), k = svg.clientWidth / 990, left = now[0] === 'A' ? 330 : 850;
+  tag.textContent = now;
+  tag.style.transform = `translate(${((left - 30) * k).toFixed(1)}px,${((r.y + r.height / 2) * k).toFixed(1)}px) translate(-50%,-50%)`;
+}
+svg.onclick = e => e.target.dataset.id && choose(e.target.dataset.id);
+$('.wings').onclick = e => { const b = e.target.closest('button'); if (b) choose(b.dataset.id); };
+new ResizeObserver(pin).observe($('.bld'));
+
+/* ---------- Visit ---------- */
+/* Sunset in Pune for any date, to within about a minute or two */
+function sunset(d) {
+  const day = (Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) - Date.UTC(d.getFullYear(), 0, 0)) / 864e5, R = Math.PI / 180, B = 2 * Math.PI * (day - 81) / 365;
+  const late = 9.87 * Math.sin(2 * B) - 7.53 * Math.cos(B) - 1.5 * Math.sin(B), tilt = 23.45 * R * Math.sin(B), lat = 18.52 * R;
+  const half = Math.acos((Math.cos(90.833 * R) - Math.sin(lat) * Math.sin(tilt)) / (Math.cos(lat) * Math.cos(tilt))) / R;
+  return 720 - 4 * (73.86 - 82.5) - late + 4 * half;
+}
+const clock = m => `${Math.floor(m / 60) % 12 || 12}:${String(Math.round(m) % 60).padStart(2, '0')} ${m >= 720 ? 'pm' : 'am'}`, to5 = m => Math.round(m / 5) * 5;
+const days = [1, 2, 3, 4, 5, 6].map(n => { const d = new Date(); d.setHours(12, 0, 0, 0); d.setDate(d.getDate() + n); return d; });
+const say = (d, o) => d.toLocaleDateString('en-IN', o), form = $('.visit'), who = $('#who'), done = $('.done');
+$('#days').innerHTML = days.map((d, i) => `<label><input type="radio" name="day" value="${i}"${i ? '' : ' checked'}><span>${i ? say(d, { weekday: 'short' }) : 'Tomorrow'}<small>${say(d, { day: 'numeric', month: 'short' })}</small></span></label>`).join('');
+$('#times').innerHTML = ['Before sunset', 'At sunset', 'In the morning'].map((t, i) => `<label><input type="radio" name="time" value="${i}"${i ? '' : ' checked'}><span><em style="font-style:normal"></em><small>${t}</small></span></label>`).join('');
+let slots = [];
+function write() {
+  const d = days[form.day.value], s = sunset(d), id = which.value;
+  slots = [to5(s - 45), to5(s - 5), 660];
+  $$('#times em').forEach((e, i) => e.textContent = clock(slots[i]));
+  $('#sunset').textContent = `The sun sets in Pune at about ${clock(Math.round(s))} that day.`;
+  $('#text').textContent = `Hi, I would like to visit Saanjh.\nHome: ${id}, ${TYPE[id[0]].bhk}, ${NTH[id[1]].toLowerCase()} floor\nDay: ${say(d, { weekday: 'long', day: 'numeric', month: 'long' })}\nTime: ${clock(slots[form.time.value])}\nName: ${who.value.trim() || '(your name)'}`;
+  done.textContent = '';
+}
+form.addEventListener('input', () => { if (who.value.trim()) flag(false); write(); });
+function flag(bad) { who.setAttribute('aria-invalid', bad); $('#who-err').hidden = !bad; }
+form.onsubmit = e => {
+  e.preventDefault();
+  if (!who.value.trim()) { flag(true); who.focus(); return; }
+  done.textContent = 'On a real website, this opens WhatsApp with your message ready to send. This demo does not send anything.';
+};
+choose('A3', false); write();
+</script>
+</body>
+</html>
