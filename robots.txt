@@ -10,4 +10,4 @@ Allow: /
 User-agent: *
 Allow: /
 
-#DOMAIN Sitemap: https://YOUR-DOMAIN/sitemap.xml
+Sitemap: https://www.sahilmakhamale.com/sitemap.xml

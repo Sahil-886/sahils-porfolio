@@ -2,18 +2,17 @@
 
 This is a static site. Vercel deploys it from GitHub with no build step.
 
-## Connect the SM Builds domain
+## Site address
 
-Search engines and link previews need the final address. Once you have bought the domain, run this in the project folder with your own domain in place of `example.com`. It switches on the canonical links, the share picture and the sitemap, and writes full addresses into the structured data.
+The site uses `https://www.sahilmakhamale.com`, which already points to this Vercel project. The address is in the canonical links, the share picture, the structured data, `sitemap.xml` and `robots.txt`.
+
+To move to another domain later, run this in the project folder with the new address in place of `www.example.com`, then commit and push.
 
 ```bash
-D=example.com perl -pi -e 's/<!--DOMAIN //; s/ DOMAIN-->//; s/^#DOMAIN //; s/YOUR-DOMAIN/$ENV{D}/g; s{"(\@id|url|item|logo|image)": "/}{"$1": "https://$ENV{D}/}g' *.html sitemap.xml robots.txt
+D=www.example.com perl -pi -e 's/www\.sahilmakhamale\.com/$ENV{D}/g' *.html sitemap.xml robots.txt
 ```
 
-Then commit and push, and in Vercel:
-
-1. Open the project, go to **Settings > Domains** and add the domain. Follow the DNS records it shows.
-2. Under **Settings > General**, rename the project to `sm-builds`.
+In Vercel, open **Settings > Domains**, add the new domain, and set the old one to redirect to it, so old links and Google follow along.
 
 ## After the site is live
 
