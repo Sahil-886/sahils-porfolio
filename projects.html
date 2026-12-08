@@ -6,13 +6,15 @@
 <title>Demo Websites: Cafe, Shop, Real Estate &amp; Food | SM Builds</title>
 <meta name="description" content="Try demo websites by SM Builds: a cafe, an online shop, a real estate project and a food brand. Also see our own products, Trek Captain and Sakhi.">
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
-<!--DOMAIN <link rel="canonical" href="https://YOUR-DOMAIN/projects.html"><meta property="og:url" content="https://YOUR-DOMAIN/projects.html"> DOMAIN-->
+<!--DOMAIN <link rel="canonical" href="https://YOUR-DOMAIN/projects.html"><meta property="og:url" content="https://YOUR-DOMAIN/projects.html"><meta property="og:image" content="https://YOUR-DOMAIN/assets/share.jpg"> DOMAIN-->
 
 <!-- Open Graph -->
 <meta property="og:type" content="website">
 <meta property="og:title" content="Demo Websites: Cafe, Shop, Real Estate &amp; Food | SM Builds">
 <meta property="og:description" content="Try demo websites by SM Builds: a cafe, an online shop, a real estate project and a food brand. Also see our own products, Trek Captain and Sakhi.">
-<meta property="og:image" content="https://images.higgs.ai/?default=1&amp;output=webp&amp;url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261118_061434_a222c9d2-715b-44b7-873f-0548d1624211.png&amp;w=1200&amp;q=85">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="SM Builds, website design agency in Pune, with screens from four demo websites">
 <meta property="og:site_name" content="SM Builds">
 <meta property="og:locale" content="en_IN">
 <meta name="twitter:card" content="summary_large_image">
@@ -28,7 +30,8 @@
    "name": "SM Builds",
    "url": "/",
    "description": "SM Builds is a web design and development agency in Pune, India. It builds business websites, mobile apps and AI integrations for small and growing businesses.",
-   "image": "https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261118_061434_a222c9d2-715b-44b7-873f-0548d1624211.png&w=1200&q=85",
+   "logo": "/assets/logo.png",
+   "image": "/assets/share.jpg",
    "telephone": "+917262854580",
    "address": {
     "@type": "PostalAddress",
@@ -167,7 +170,8 @@
 </script>
 
 <meta name="theme-color" content="#F1ECEA">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%231F2430'/><g fill='%23F1ECEA' transform='translate(10 16) scale(1.375)'><rect x='8' width='16' height='10' rx='1.5'/><rect y='13' width='14.5' height='10' rx='1.5'/><rect x='17.5' y='13' width='14.5' height='10' rx='1.5'/></g></svg>">
+<link rel="icon" href="/assets/logo.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="/assets/logo.png">
 <link rel="preload" href="https://fonts.gstatic.com/s/inter/v20/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa1ZL7.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/css/style.css">
 <script>document.documentElement.classList.add('js')</script>
@@ -202,15 +206,15 @@
     <button class="filter-pill" data-filter="product">Our own products</button>
   </div>
   <div class="work-grid" id="projects-grid">
-    <article class="card card-case-study reveal" data-category="demo" id="cafe">
-      <a class="shot" href="https://demo-cafeweb-ten.vercel.app" target="_blank" rel="noopener"><img src="/assets/demo-cafe.webp" alt="The Coffee Room demo homepage, showing the front of a cafe at dusk" width="1280" height="720" loading="lazy"></a>
+    <article class="card card-case-study" data-category="demo" id="cafe">
+      <a class="shot" href="https://demo-cafeweb-ten.vercel.app" target="_blank" rel="noopener"><img src="/assets/demo-cafe.webp" alt="The Coffee Room demo homepage, showing the front of a cafe at dusk" width="1280" height="720" fetchpriority="high"></a>
       <div class="card-head"><h2>The Coffee Room</h2><span class="tag">Demo website, cafe</span></div>
       <div class="case-study-details">
         <div class="cs-row"><span class="cs-label">For</span><p class="cs-text">Cafes, restaurants and bakeries</p></div>
         <div class="cs-row"><span class="cs-label">Try it</span><p class="cs-text">Scroll to walk in through the front door, look around the room, read the menu and ask for a table.</p></div>
       </div>
       <div class="stack"><span>Scroll walkthrough</span><span>Menu</span><span>Table booking</span></div>
-      <div class="links"><a class="btn btn-primary btn-sm" href="https://demo-cafeweb-ten.vercel.app" target="_blank" rel="noopener">Try the Coffee Room demo ↗</a></div>
+      <div class="links"><a class="btn btn-primary btn-sm" href="https://demo-cafeweb-ten.vercel.app" target="_blank" rel="noopener">Try the Coffee Room demo ↗</a><a class="btn btn-ghost btn-sm" href="/cafe-website-design.html">About cafe websites</a></div>
     </article>
     <article class="card card-case-study reveal" data-category="demo" id="sneakers">
       <a class="shot" href="/demos/sneaker-shop.html"><img src="/assets/demo-sneakers.webp" alt="Aero Drift demo shop, with a large orange and white running shoe and a row of colourways to pick from" width="1280" height="720" loading="lazy"></a>
@@ -220,7 +224,7 @@
         <div class="cs-row"><span class="cs-label">Try it</span><p class="cs-text">Scroll or swipe through 12 shoes. Each has its own name and recolours the whole page. Then add a pair to the bag.</p></div>
       </div>
       <div class="stack"><span>12 colourways</span><span>Scroll to switch</span><span>Animated bag</span></div>
-      <div class="links"><a class="btn btn-primary btn-sm" href="/demos/sneaker-shop.html">Try the Aero Drift Sneakers demo</a></div>
+      <div class="links"><a class="btn btn-primary btn-sm" href="/demos/sneaker-shop.html">Try the Aero Drift Sneakers demo</a><a class="btn btn-ghost btn-sm" href="/online-shop-website.html">About online shops</a></div>
     </article>
     <article class="card card-case-study reveal" data-category="demo" id="realestate">
       <a class="shot" href="/demos/real-estate.html"><img src="/assets/demo-realestate.webp" alt="Saanjh demo site, with a concrete and timber apartment building above the trees at sunset" width="1280" height="720" loading="lazy"></a>
@@ -230,7 +234,7 @@
         <div class="cs-row"><span class="cs-label">Try it</span><p class="cs-text">Scroll to fly in like a drone. Then pick a floor on the building, see its plan and book a visit for sunset.</p></div>
       </div>
       <div class="stack"><span>Drone scroll</span><span>Floor picker</span><span>Visit booking</span></div>
-      <div class="links"><a class="btn btn-primary btn-sm" href="/demos/real-estate.html">Try the Saanjh demo</a></div>
+      <div class="links"><a class="btn btn-primary btn-sm" href="/demos/real-estate.html">Try the Saanjh demo</a><a class="btn btn-ghost btn-sm" href="/real-estate-website-design.html">About real estate websites</a></div>
     </article>
     <article class="card card-case-study reveal" data-category="demo" id="protein">
       <a class="shot" href="/demos/protein-bars.html"><img src="/assets/demo-protein.webp" alt="Stride demo site, with five flavours of protein bar standing in an arc on a lilac background" width="1280" height="720" loading="lazy"></a>
@@ -240,7 +244,7 @@
         <div class="cs-row"><span class="cs-label">Try it</span><p class="cs-text">Swipe through five flavours, then scroll. The 3D bar turns to show its label and lands in the shop. Then build a pack of three.</p></div>
       </div>
       <div class="stack"><span>3D product</span><span>Flavour picker</span><span>Pack builder</span></div>
-      <div class="links"><a class="btn btn-primary btn-sm" href="/demos/protein-bars.html">Try the Stride demo</a></div>
+      <div class="links"><a class="btn btn-primary btn-sm" href="/demos/protein-bars.html">Try the Stride demo</a><a class="btn btn-ghost btn-sm" href="/food-brand-website.html">About food brand websites</a></div>
     </article>
     <article class="card card-case-study card-wide reveal" data-category="product" id="trekcaptain">
       <a class="shot" href="https://trek-captain-qtrt.vercel.app/" target="_blank" rel="noopener"><img src="/assets/trekcaptain.png" alt="Trek Captain web app homepage showing trek capacity and payment tracking" width="1200" height="750" loading="lazy"></a>
@@ -266,6 +270,7 @@
 </main>
 
 <footer>
+  <div class="wrap foot-links"><span>Websites for</span><a href="/cafe-website-design.html">Cafes and restaurants</a><a href="/online-shop-website.html">Online shops</a><a href="/real-estate-website-design.html">Real estate</a><a href="/food-brand-website.html">Food brands</a></div>
   <div class="wrap foot-inner">
     <span>© 2026 SM Builds. Web design and development agency in Pune, India.</span>
     <span><a href="https://wa.me/917262854580?text=Hi%20SM%20Builds%2C%20I%27d%20like%20to%20talk%20about%20a%20project.">WhatsApp +91 72628 54580</a></span>
