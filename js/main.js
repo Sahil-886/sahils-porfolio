@@ -26,40 +26,20 @@ document.querySelectorAll('.work-grid, .svc-grid, .process-grid, .capabilities-g
 
 document.querySelectorAll('.reveal').forEach(el => io.observe(el));
 
-/* ---------- WhatsApp enquiry modal (services page) ---------- */
+/* ---------- Enquiry pop-up (services page) ---------- */
 const modal = document.getElementById('enquiry-modal');
 if (modal) {
-  const packageField = document.getElementById('enq-package');
-  const openBtns = document.querySelectorAll('[data-package]');
-  const closeBtn = modal.querySelector('.close');
-
-  openBtns.forEach(btn => {
-    const openModal = () => {
-      packageField.value = btn.dataset.package;
-      modal.classList.add('open');
-      document.getElementById('enq-name').focus();
-    };
-    btn.addEventListener('click', openModal);
-    btn.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openModal(); } });
-  });
-  function closeModal(){ modal.classList.remove('open'); }
-  closeBtn.addEventListener('click', closeModal);
+  // The button that was pressed already answers the first question
+  document.querySelectorAll('[data-package]').forEach(btn => btn.addEventListener('click', () => {
+    const answer = modal.querySelector(`[value="${btn.dataset.package}"]`);
+    answer.checked = true;
+    modal.classList.add('open');
+    answer.focus();
+  }));
+  const closeModal = () => modal.classList.remove('open');
+  modal.querySelector('.close').addEventListener('click', closeModal);
   modal.addEventListener('click', e => { if (e.target === modal) closeModal(); });
   document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
-
-  document.getElementById('enq-send').addEventListener('click', () => {
-    const name = document.getElementById('enq-name').value.trim();
-    const business = document.getElementById('enq-business').value.trim();
-    const pkg = packageField.value;
-    const msg = document.getElementById('enq-message').value.trim();
-    if (!name) { document.getElementById('enq-name').focus(); return; }
-    let text = `Hi SM Builds! I'm ${name}`;
-    if (business) text += ` from ${business}`;
-    text += `. I'm interested in: *${pkg}*.`;
-    if (msg) text += `\n\n${msg}`;
-    // Same tab: in-app browsers such as Instagram's often block new windows
-    location.href = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`;
-  });
 }
 
 /* ---------- Project filtering (projects page) ---------- */
@@ -109,14 +89,15 @@ if (bttBtn) {
   });
 }
 
-/* ---------- Contact form: writes the message, then opens WhatsApp ---------- */
-const contactForm = document.getElementById('contact-form');
-if (contactForm) {
-  contactForm.addEventListener('submit', e => {
+/* ---------- Enquiry form: writes the answers, then opens WhatsApp ---------- */
+const enquiryForm = document.getElementById('enquiry-form');
+if (enquiryForm) {
+  enquiryForm.addEventListener('submit', e => {
     e.preventDefault();
+    const need = enquiryForm.querySelector('[name=need]:checked').value;
     const val = id => document.getElementById(id).value.trim();
-    const business = val('f-business');
-    const text = `Hi SM Builds! I'm ${val('f-name')}${business ? ` from ${business}` : ''}.\nI need: ${val('f-need')}\n\n${val('f-msg')}`;
+    const text = `Hi SM Builds!\nI want: ${need}\nMy business: ${val('f-business')}\nMy number: ${val('f-phone')}`;
+    // Same tab: in-app browsers such as Instagram's often block new windows
     location.href = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`;
   });
 }

@@ -256,19 +256,19 @@
       <h2>Website design and development</h2>
       <p>We design and build business websites for companies in Pune and across India. A standard site has 4–5 pages, works on every phone and goes live about 7 days after you share your content.</p>
       <ul><li>WhatsApp enquiries in one tap</li><li>Mobile-first design</li><li>Photo gallery</li><li>Page titles, sitemap and structured data for Google</li><li>Domain and hosting set up in your name</li><li>Larger builds too, such as online shops with a cart and checkout</li></ul>
-      <div class="hero-ctas"><button class="btn btn-primary btn-sm" data-package="Business Website">Enquire on WhatsApp</button></div>
+      <div class="hero-ctas"><button class="btn btn-primary btn-sm" data-package="Website">Enquire on WhatsApp</button></div>
     </div>
     <div class="svc reveal" id="apps">
       <h2>Mobile app development</h2>
       <p>We develop Android and iOS apps from a single React Native codebase, so you pay to build the app once instead of twice. Scope, timeline and price are agreed before work begins.</p>
       <ul><li>Booking apps</li><li>Customer apps with accounts and notifications</li><li>Management tools for your team</li><li>Apps with AI features</li></ul>
-      <div class="hero-ctas"><button class="btn btn-primary btn-sm" data-package="Mobile App">Enquire on WhatsApp</button></div>
+      <div class="hero-ctas"><button class="btn btn-primary btn-sm" data-package="Mobile app">Enquire on WhatsApp</button></div>
     </div>
     <div class="svc reveal" id="ai">
       <h2>AI integration and automation</h2>
       <p>We add AI to websites, apps and everyday work. Where privacy matters, the AI model can run locally, so your data does not go to a cloud AI provider.</p>
       <ul><li>Chatbots that answer common questions</li><li>Assistants that work from your documents</li><li>Automation for repetitive messages</li><li>Private, locally run AI</li></ul>
-      <div class="hero-ctas"><button class="btn btn-primary btn-sm" data-package="AI Integration">Enquire on WhatsApp</button></div>
+      <div class="hero-ctas"><button class="btn btn-primary btn-sm" data-package="Automation or AI">Enquire on WhatsApp</button></div>
     </div>
   </div>
 </section>
@@ -326,14 +326,23 @@
   <div class="modal">
     <button class="close" aria-label="Close">×</button>
     <h3 id="modal-title">Quick enquiry</h3>
-    <p class="sub">Fill this in and it opens WhatsApp with your message ready to send. Nothing is stored on this site.</p>
-    <div class="form">
-      <input type="hidden" id="enq-package" value="">
-      <div><label for="enq-name">Your name</label><input id="enq-name" type="text" autocomplete="name"></div>
-      <div><label for="enq-business">Business name (optional)</label><input id="enq-business" type="text" autocomplete="organization"></div>
-      <div><label for="enq-message">Anything you'd like to add?</label><textarea id="enq-message" placeholder="We need a website with online booking for weekend treks."></textarea></div>
-      <button class="btn btn-primary" id="enq-send" type="button" style="justify-content:center">Continue on WhatsApp</button>
-    </div>
+    <!-- Opens WhatsApp with the answers filled in. Nothing is stored or emailed. -->
+    <form class="form" id="enquiry-form" action="https://wa.me/917262854580" method="get">
+      <fieldset>
+        <legend>1. What do you want built for your business?</legend>
+        <div class="choices">
+          <label><input type="radio" name="need" value="Website" required><span>Website</span></label>
+          <label><input type="radio" name="need" value="Online shop" required><span>Online shop</span></label>
+          <label><input type="radio" name="need" value="Mobile app" required><span>Mobile app</span></label>
+          <label><input type="radio" name="need" value="Automation or AI" required><span>Automation or AI</span></label>
+          <label><input type="radio" name="need" value="Not sure yet" required><span>Not sure yet</span></label>
+        </div>
+      </fieldset>
+      <div><label for="f-business">2. What is your business?</label><input id="f-business" name="text" type="text" required placeholder="Cafe in Kothrud"></div>
+      <div><label for="f-phone">3. What number can we reach you on?</label><input id="f-phone" type="tel" autocomplete="tel" required pattern="([+\s\(\)\-]*\d){10,15}\s*" title="Enter at least 10 digits" placeholder="98765 43210"></div>
+      <button class="btn btn-primary" type="submit" style="justify-content:center">Continue on WhatsApp</button>
+      <p class="note">This opens WhatsApp with your answers written. You press send.</p>
+    </form>
   </div>
 </div>
 
