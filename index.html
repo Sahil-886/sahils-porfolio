@@ -143,13 +143,12 @@
 <link rel="preload" href="https://fonts.gstatic.com/s/inter/v20/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa1ZL7.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/css/style.css">
 <script>document.documentElement.classList.add('js')</script>
-<link rel="preconnect" href="https://images.higgs.ai">
+<link rel="preload" href="/assets/demo-cards.webp" as="image">
 <script>if(!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('motion')</script>
 <style>
 /* Scroll story. Sizes come from custom properties set by the script at the end of the page.
    Without the .motion class (reduced motion, or no JavaScript) every part stacks as a normal block. */
-:root{--n:1;--u:1px;--hfs:min(7.4vw,13.5vh);--pfs:min(8.5vw,44px);--sfs:min(9vw,56px);--mfs:min(11vw,64px);--camw:min(62vw,270px);
-  --grid-a:url("https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261118_061436_77e1a13d-60a0-4746-bf7b-53b2365609f5.png&w=900&q=85");--grid-b:url("https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261118_061435_8a1828bc-a149-44ea-80fd-c4c33eef7407.png&w=900&q=85");--grid-c:url("https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261118_061433_df51e37b-d8b8-40b1-9830-01ea6c20c83d.png&w=900&q=85");--chip:url("https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261118_061433_df51e37b-d8b8-40b1-9830-01ea6c20c83d.png&w=300&q=85");--sheet:url("https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261118_061547_979f8673-f904-4102-90a0-6458bce33bc8.png&w=700&q=85");--cam:url("https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261118_061547_10365665-40d3-4390-944f-7bcb10dc6d4a.png&w=1400&q=85");--planeimg:url("https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261118_061547_979f8673-f904-4102-90a0-6458bce33bc8.png&w=1200&q=85")}
+:root{--n:1;--u:1px;--hfs:min(7.4vw,13.5vh);--pfs:min(8.5vw,44px)}
 html{scroll-behavior:auto}
 .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 
@@ -158,17 +157,9 @@ html{scroll-behavior:auto}
 .home>nav .nav-inner{max-width:none;height:max(64px,calc(86px*var(--n)));padding:0 max(16px,calc(40px*var(--n)))}
 .home>nav .nav-inner>*{pointer-events:auto}
 .home .nav-links{font-size:max(14px,calc(15px*var(--n)))}
-.dark-nav>nav .logo,.dark-nav>nav .nav-burger{color:#fff}
-.dark-nav>nav .nav-burger{border-color:#5C6070}
 .solid-nav>nav{background:var(--bg);border-bottom:1px solid var(--line)}
 html:not(.motion) .home>nav{background:var(--bg);border-bottom:1px solid var(--line)}
-@media (min-width:769px){
-  .dark-nav .nav-links a{color:#A9ACB8}
-  .dark-nav .nav-links a:hover,.dark-nav .nav-links a.current{color:#fff}
-  .dark-nav .nav-links .nav-cta,.dark-nav .nav-links .nav-cta:hover{background:#fff;color:var(--text)}
-}
-
-#story,#manifesto{padding:0;position:relative;overflow-x:clip}
+#story{padding:0;position:relative;overflow-x:clip}
 /* Hero */
 .st-hero{position:absolute;inset:0 0 auto;height:100vh;height:100svh;z-index:9;pointer-events:none;text-align:center}
 .st-hero h1{position:absolute;left:0;right:0;top:41%;height:0;font-size:var(--hfs);letter-spacing:-.035em;line-height:1;font-weight:560}
@@ -180,73 +171,38 @@ html:not(.motion) .home>nav{background:var(--bg);border-bottom:1px solid var(--l
 .st-cta .btn{pointer-events:auto;padding:clamp(6px,calc(13*var(--u)),14px) 22px}
 .st-cta .btn-ghost{background:var(--bg);border-color:#A79EA1}
 .st-icons svg{position:absolute;left:0;top:41%;width:calc(var(--hfs)*.62);height:calc(var(--hfs)*.62);opacity:0;will-change:transform}
-.st-plane{position:absolute;left:0;top:0;width:calc(62*var(--u));height:calc(62*var(--u));margin:calc(-31*var(--u));opacity:0;background:var(--planeimg) no-repeat}
+.st-plane{position:absolute;left:0;top:0;--pw:max(38px,calc(62*var(--u)));width:var(--pw);height:var(--pw);margin:calc(var(--pw)/-2);opacity:0}
 @media (max-width:540px){.st-cta{top:calc(41% + var(--hfs)*.5 + 92px)}.hl-sub{font-size:17px;top:calc(var(--hfs)*.5 + 18px);max-width:300px;margin:0 auto}}
 
 /* Stage */
 .st-stage{position:relative;background:var(--bg);padding-top:100vh;overflow:hidden}
 .st-cards{position:absolute;inset:0 0 auto;height:100vh;z-index:2;overflow:hidden}
-.tc{position:absolute;left:0;top:0;width:calc(var(--cw)*1px);height:calc(var(--cw)*1.32px);margin:calc(var(--cw)*-.66px) 0 0 calc(var(--cw)*-.5px);border-radius:calc(var(--cw)*.075px);background-color:#D9D6DC;background-repeat:no-repeat;opacity:0;box-shadow:0 calc(var(--cw)*.03px) calc(var(--cw)*.09px) rgba(31,36,48,.16),inset 0 0 0 1px rgba(255,255,255,.35);will-change:transform}
+html:not(.motion) .st-cards{mask-image:linear-gradient(#000 82%,transparent)}
+.tc{position:absolute;left:0;top:0;width:calc(var(--cw)*1px);height:calc(var(--cw)*1.32px);margin:calc(var(--cw)*-.66px) 0 0 calc(var(--cw)*-.5px);border-radius:calc(var(--cw)*.075px);background:#D9D6DC url(/assets/demo-cards.webp) 0 0/400% 300%;opacity:0;box-shadow:0 calc(var(--cw)*.03px) calc(var(--cw)*.09px) rgba(31,36,48,.16),inset 0 0 0 1px rgba(255,255,255,.35);will-change:transform}
 .st-process{position:relative;z-index:4;text-align:center;padding:72px 16px}
 .st-process h2{font-size:var(--pfs);font-weight:500;line-height:1.12;letter-spacing:-.03em}
 .w{display:inline-block}
 .st-process .g{color:var(--soft)}
-.st-chip{width:1.05em;height:.92em;border-radius:.16em;vertical-align:-.12em;margin:0 .14em;box-shadow:0 .06em .18em rgba(31,36,48,.18);background:var(--chip) 100% 0/200% 200%}
+.st-chip{width:1.05em;height:.92em;border-radius:.16em;vertical-align:-.12em;margin:0 .14em;box-shadow:0 .06em .18em rgba(31,36,48,.18);background:url(/assets/demo-cards.webp) 66.667% 2.5%/400% auto}
 .st-process p{font-size:max(14px,calc(var(--pfs)*.27));color:#5B5A62;margin-top:calc(var(--pfs)*.42)}
 .st-pill{display:inline-flex;align-items:center;gap:.5em;min-height:max(40px,calc(var(--pfs)*.64));font-size:max(14px,calc(var(--pfs)*.25));font-weight:500;padding:0 1.2em;border-radius:max(10px,calc(var(--pfs)*.2));margin-top:calc(var(--pfs)*.38);background:var(--text);color:var(--bg)}
 .st-pill:hover{background:#2E3546}
 .st-pill svg{width:1.1em;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
-.st-sky{position:relative;z-index:6;height:100vh;overflow:hidden;background:#C0C9D9}
-.st-plate{position:absolute;inset:-4%;background:url("https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261118_061434_a222c9d2-715b-44b7-873f-0548d1624211.png&w=2400&q=85") center/cover,linear-gradient(#C0C9D9,#EFCEBE)}
-.st-sky video{position:absolute;left:-4%;top:-4%;width:108%;height:108%;max-width:none;object-fit:cover;opacity:0;transition:opacity 1.2s}
-.st-sky video.on{opacity:.78}
-.st-cam{position:absolute;left:50%;top:51%;width:var(--camw);aspect-ratio:1.094;margin:calc(var(--camw)/-2.188) 0 0 calc(var(--camw)/-2);transform-origin:54% 31%;background:var(--cam) no-repeat;filter:drop-shadow(0 calc(var(--camw)*.12) calc(var(--camw)*.08) rgba(60,52,70,.22))}
-.st-words{position:absolute;font-size:var(--sfs);letter-spacing:-.03em;line-height:1.1;font-weight:500}
-.st-words .g{color:#6F6A76}
-.st-words.tl{left:max(16px,calc(40px*var(--n)));top:max(84px,calc(104px*var(--n)))}
-.st-words.br{right:max(16px,calc(40px*var(--n)));bottom:max(28px,calc(46px*var(--n)))}
-.st-black{position:absolute;inset:0;z-index:8;background:var(--dark);opacity:0;pointer-events:none}
 
-/* Manifesto */
-#manifesto{background:var(--dark);color:#fff}
-.mf-track{display:flex;flex-wrap:wrap;align-items:center;gap:calc(var(--mfs)*.32);padding:96px 24px;font-size:var(--mfs);letter-spacing:-.03em;line-height:1.1}
-.mw{font-weight:500;display:inline-block;white-space:nowrap}
-.mw.g{color:#8A8D9B}
-.mw span{display:inline-block}
-.mf-intro{position:relative;font-size:.72em;display:grid;gap:.26em;margin:1em 0}
-.mf-stack{display:inline-grid;justify-items:center;gap:.12em}
-.ms{font-style:normal;display:inline-block;flex:none;rotate:var(--r,0deg)}
-.lab,.tiny{background:var(--c);color:#1F2430;border-radius:.16em;font-weight:500;letter-spacing:-.02em;line-height:1.15;box-shadow:0 .12em .3em rgba(0,0,0,.35)}
-.lab{font-size:.42em;padding:.28em .62em .3em}
-.tiny{font-size:.24em;padding:.3em .6em}
-.mf-intro .tiny{position:absolute;white-space:nowrap;font-size:.333em}
-.dot{position:relative}
-.dot::after{content:"";position:absolute;right:.22em;top:.22em;width:.16em;height:.16em;border-radius:50%;background:#1F2430}
-.obj{width:var(--w);background:var(--sheet) no-repeat}
-.star{width:.34em;height:.34em;background:#F4E3D3;clip-path:polygon(50% 0,59% 35%,65% 41%,100% 50%,65% 59%,59% 65%,50% 100%,41% 65%,35% 59%,0 50%,35% 41%,41% 35%)}
+/* The demo list slides up over the pinned cards */
+.st-sheet{background:var(--bg)}
 
-/* Motion mode: tall sections, pinned stages */
-.motion #story{height:1600vh}
-.motion .st-stage{position:sticky;top:0;height:100vh;height:100svh;padding:0}
+/* Motion mode: a tall section with a pinned stage */
+.motion #story{height:480vh}
+.motion .st-stage{position:sticky;top:0;height:100vh;padding:0}
 .motion .st-cards{height:100%}
 .motion .st-process{position:absolute;left:0;right:0;top:20%;padding:0 16px;opacity:0;visibility:hidden}
 .motion.m .st-process{top:17%}
-.motion .st-sky{position:absolute;inset:0;height:auto;visibility:hidden}
-.motion .st-cam{will-change:transform}
-.motion .st-process .w,.motion .st-words .w{opacity:0;filter:blur(6px);transform:translateY(.35em)}
+.motion .st-process .w{opacity:0;filter:blur(6px);transform:translateY(.35em)}
 .motion .st-process p,.motion .st-pill{opacity:0;transform:translateY(8px)}
 .motion .in :is(.w,p),.motion .in .st-pill{opacity:1;filter:none;transform:none;transition:opacity .55s var(--d,0s) cubic-bezier(.215,.61,.355,1),filter .55s var(--d,0s) cubic-bezier(.215,.61,.355,1),transform .55s var(--d,0s) cubic-bezier(.215,.61,.355,1),background-color .18s}
-.motion .in p{--d:.7s}.motion .in .st-pill{--d:.85s}
-.motion .st-sky.in p{transition:none}
-.motion #manifesto{height:950vh}
-.motion .mf-stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
-.motion .mf-track{position:absolute;left:0;top:50%;flex-wrap:nowrap;padding:0;white-space:nowrap;will-change:transform}
-.motion .mf-intro{margin:0}
-.mf-end{width:0}.motion .mf-end{width:30vw;flex:none}
-.motion .mw span{opacity:0;transform:translateY(.55em) rotate(14deg);transform-origin:0 100%}
-.motion .mw.on span{opacity:1;transform:none;transition:opacity .5s calc(var(--i)*35ms) cubic-bezier(.215,.61,.355,1),transform .5s calc(var(--i)*35ms) cubic-bezier(.215,.61,.355,1)}
-.motion .ms{scale:0;rotate:-14deg}
-.motion .ms.on{scale:1;rotate:var(--r,0deg);transition:scale .5s .12s cubic-bezier(.3,1.35,.5,1),rotate .5s .12s cubic-bezier(.3,1.35,.5,1)}
+.motion .in p{--d:.5s}.motion .in .st-pill{--d:.6s}
+.motion .st-sheet{position:relative;z-index:10;margin-top:-100vh;border-radius:clamp(20px,3vw,36px) clamp(20px,3vw,36px) 0 0;box-shadow:0 -1px 0 var(--line),0 -18px 50px rgba(31,36,48,.1)}
 </style>
 </head>
 <body class="home">
@@ -271,7 +227,7 @@ html:not(.motion) .home>nav{background:var(--bg);border-bottom:1px solid var(--l
     <h1><span class="hl" id="hl">Ideas in Motion</span> <span class="hl-sub">Websites, apps and AI from a web agency in Pune</span></h1>
     <div class="st-icons" id="icons" aria-hidden="true"></div>
     <div class="st-cta"><a class="btn btn-primary" href="#contact">Get a free sample homepage</a><a class="btn btn-ghost" href="projects.html">Try our demo sites</a></div>
-    <div class="st-plane" id="plane" aria-hidden="true"></div>
+    <svg class="st-plane" id="plane" viewBox="0 0 62 62" aria-hidden="true"><path fill="#fff" d="M2 24 60 6 24 36z"/><path fill="#BAD9E6" d="M24 36 60 6 38 52z"/><path fill="#7DA3BB" d="M24 36 22 54l8-11z"/></svg>
   </header>
 
   <div class="st-stage">
@@ -282,44 +238,11 @@ html:not(.motion) .home>nav{background:var(--bg);border-bottom:1px solid var(--l
       <p>Turning concepts into working websites and apps.</p>
       <a class="st-pill" href="projects.html">Try our demo sites <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
     </div>
-
-    <div class="st-sky" id="sky">
-      <div class="st-plate" id="plate"></div>
-      <video id="skyvid" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
-      <div class="st-cam" id="cam" aria-hidden="true"></div>
-      <p class="st-words tl"><span class="w g">Not</span> <span class="w g">just</span> <span class="w">visuals</span></p>
-      <p class="st-words br"><span class="w g">Real</span> <span class="w">products</span> <span class="w g">that</span> <span class="w">run</span></p>
-    </div>
-    <div class="st-black" id="black"></div>
-  </div>
-</section>
-
-<section id="manifesto" aria-label="What SM Builds does">
-  <p class="sr-only">Designing sites that move people. Crafting fast and useful digital experiences. SM Builds is a web, mobile and AI agency that brings ideas, brands and businesses to life through design and technology.</p>
-  <div class="mf-stage" aria-hidden="true">
-    <div class="mf-track" id="track">
-      <div class="mf-intro">
-        <div><b class="mw g">Designing</b> <b class="mw">sites</b></div>
-        <div><b class="mw">that</b> <b class="mw">move</b> <b class="mw g">people.</b></div>
-        <i class="ms tiny" style="--c:#EFCEBE;--r:-6deg;top:-3.4em;left:0">web agency</i>
-        <i class="ms tiny" style="--c:#EBC9AE;--r:-4deg;top:-3.9em;left:8.6em">made in Pune</i>
-        <i class="ms tiny" style="--c:#BAD9E6;--r:4deg;bottom:-3.6em;left:1.6em">design to launch</i>
-      </div>
-      <i class="ms obj conch" style="--w:1.25em;--r:-12deg"></i>
-      <b class="mw g">Crafting</b>
-      <span class="mf-stack"><i class="ms lab dot" style="--c:#DDAD95;--r:-8deg">fast</i><i class="ms tiny" style="--c:#B0AEC6;--r:6deg">and useful</i></span>
-      <b class="mw g">digital</b><b class="mw">experiences.</b>
-      <i class="ms star"></i><i class="ms obj pearl" style="--w:.8em;--r:0deg"></i>
-      <b class="mw">SM</b><b class="mw">Builds</b><b class="mw g">–</b><b class="mw g">is</b><b class="mw g">a</b>
-      <i class="ms lab" style="--c:#EFCEBE;--r:-8deg">web</i><i class="ms obj conch" style="--w:1.05em;--r:10deg"></i><i class="ms obj pearl" style="--w:.5em;--r:0deg"></i><i class="ms star"></i><i class="ms lab" style="--c:#B0AEC6;--r:3deg">mobile</i>
-      <b class="mw g">and</b><i class="ms lab" style="--c:#BAD9E6;--r:-10deg">AI</i><i class="ms obj capsule" style="--w:1.05em;--r:-8deg"></i>
-      <b class="mw">agency</b><b class="mw">that</b><b class="mw">brings</b><b class="mw">ideas,</b><b class="mw">brands,</b><b class="mw g">and</b><b class="mw">businesses</b><b class="mw g">to</b><b class="mw g">life</b><b class="mw g">through</b><b class="mw">design</b><b class="mw g">and</b><b class="mw">technology.</b>
-      <span class="mf-end"></span>
-    </div>
   </div>
 </section>
 
 <!-- ═══ WORK ═══ -->
+<div class="st-sheet">
 <section class="wrap">
   <div class="sec-head reveal">
     <h2>Websites <i>you can try</i></h2>
@@ -369,6 +292,7 @@ html:not(.motion) .home>nav{background:var(--bg);border-bottom:1px solid var(--l
   </div>
   <div class="hero-ctas"><a class="btn btn-ghost" href="/projects.html">View all projects</a></div>
 </section>
+</div>
 
 <!-- ═══ SERVICES ═══ -->
 <section class="wrap capabilities-sec">
@@ -498,36 +422,18 @@ html:not(.motion) .home>nav{background:var(--bg);border-bottom:1px solid var(--l
     return b(.75, 1, s);
   };
 
-  const story = $('story'), manifesto = $('manifesto'), hero = document.querySelector('.st-hero');
+  const story = $('story'), sheet = document.querySelector('.st-sheet'), hero = document.querySelector('.st-hero');
   const hl = $('hl'), iconLayer = $('icons'), plane = $('plane'), cardLayer = $('cards'), proc = $('process');
-  const sky = $('sky'), plate = $('plate'), vid = $('skyvid'), cam = $('cam'), black = $('black'), track = $('track');
-  const heroSub = document.querySelector('.hl-sub'), cta = document.querySelector('.st-cta'), skyWords = document.querySelectorAll('.st-words');
+  const heroSub = document.querySelector('.hl-sub'), cta = document.querySelector('.st-cta');
 
-  /* ---------- Sprites ---------- */
-  const crop = (el, [x0, y0, x1, y1]) => {
-    const dx = x1 - x0, dy = y1 - y0;
-    el.style.backgroundSize = `${100 / dx}% ${100 / dy}%`;
-    el.style.backgroundPosition = `${dx === 1 ? 0 : x0 / (1 - dx) * 100}% ${dy === 1 ? 0 : y0 / (1 - dy) * 100}%`;
-  };
-  crop(plane, [.594, .613, .891, .816]);
-  crop(cam, [.148, .141, .879, .809]);
-  const objects = { conch: [.109, .121, .430, .422], pearl: [.625, .152, .863, .395], capsule: [.094, .656, .418, .793] };
-  for (const [name, box] of Object.entries(objects)) document.querySelectorAll('.' + name).forEach(el => {
-    crop(el, box);
-    el.style.aspectRatio = (box[2] - box[0]) / (box[3] - box[1]);
-  });
-
-  /* ---------- Cards: coastal art plus two of our demo websites ---------- */
-  const R0 = 0, R1 = 1;
-  const art = [['b', R1, R1], ['assets/demo-sneakers.webp', [.304, .03, .664, .875]], ['a', R0, R1], ['assets/demo-cafe.webp', [.287, 0, .713, 1]],
-    ['b', R0, R0], ['b', R1, R0], ['c', R1, R0], ['c', R0, R0], ['b', R0, R1], ['a', R0, R0], ['c', R0, R1], ['c', R1, R1]];
-  const cards = art.map((a, i) => {
+  /* ---------- Cards: three screens from each demo, in one picture of 4 columns and 3 rows ---------- */
+  const art = [[0, 1], [1, 0], [2, 0], [3, 0], [0, 0], [1, 1], [2, 1], [3, 1], [0, 2], [1, 2], [2, 2], [3, 2]];
+  const cards = art.map(([col, row], i) => {
     const el = document.createElement('div');
     el.className = 'tc';
-    if (Array.isArray(a[1])) { el.style.backgroundImage = `url(${a[0]})`; crop(el, a[1]); }
-    else { el.style.backgroundImage = `var(--grid-${a[0]})`; el.style.backgroundSize = '200% 200%'; el.style.backgroundPosition = `${a[1] * 100}% ${a[2] * 100}%`; }
+    el.style.backgroundPosition = `${col / 3 * 100}% ${row / 2 * 100}%`;
     cardLayer.append(el);
-    return { el, pose: null, w: .055 + (i % 4) * .008 };
+    return { el, pose: null, w: .075 + (i % 4) * .01 };
   });
 
   /* ---------- Pixel icons: plane, browser, phone, cursor, chat, bricks, sun ---------- */
@@ -554,13 +460,11 @@ html:not(.motion) .home>nav{background:var(--bg);border-bottom:1px solid var(--l
     hl.innerHTML = [...word].map(c => `<span>${c}</span>`).join('');
     hl.classList.add('split-on');
     chars = [...hl.children];
-    document.querySelectorAll('.mw').forEach(w => { w.innerHTML = [...w.textContent].map((c, i) => `<span style="--i:${i}">${c}</span>`).join(''); });
-    proc.querySelectorAll('.w').forEach((w, i) => w.style.setProperty('--d', i * .11 + 's'));
-    [0, .12, .24, .45, .57, .69, .81].forEach((d, i) => sky.querySelectorAll('.w')[i].style.setProperty('--d', d + 's'));
+    proc.querySelectorAll('.w').forEach((w, i) => w.style.setProperty('--d', i * .07 + 's'));
   }
 
   /* ---------- Measuring ---------- */
-  let W, H, mob, n, cw, hfs, ic, navH, edges = [], storyTop, storyLen, manTop, manLen, trackW, items = [];
+  let W, H, mob, n, cw, hfs, ic, navH, edges = [], storyTop, storyLen, sheetTop;
   function measure() {
     W = root.clientWidth; H = innerHeight;
     mob = W < 820 && W < H * 1.1;
@@ -575,26 +479,16 @@ html:not(.motion) .home>nav{background:var(--bg);border-bottom:1px solid var(--l
     set('--n', n);
     set('--hfs', hfs + 'px');
     set('--pfs', (mob ? Math.min(W * .074, 40) : Math.min(W * .0335, H * .062)) + 'px');
-    set('--sfs', (mob ? Math.min(W * .09, 44) : Math.min(W * .042, H * .078)) + 'px');
-    set('--mfs', (mob ? Math.min(W * .11, H * .075) : Math.min(W * .05, H * .1)) + 'px');
-    set('--camw', (mob ? Math.min(W * .62, H * .34) : Math.min(W * .19, H * .36)) + 'px');
     cardLayer.style.setProperty('--cw', cw);
     if (!motion) return;
     edges = chars.map(c => c.offsetLeft + c.offsetWidth);
-    storyTop = story.offsetTop; storyLen = story.offsetHeight - H;
-    manTop = manifesto.offsetTop; manLen = manifesto.offsetHeight - H;
-    trackW = track.scrollWidth;
-    items = [...track.querySelectorAll('.mw,.ms')].map(el => {
-      let x = 0;
-      for (let e = el; e && e !== track; e = e.offsetParent) x += e.offsetLeft;
-      return { el, x, done: el.classList.contains('on') };
-    });
+    storyTop = story.offsetTop; storyLen = story.offsetHeight - H; sheetTop = sheet.offsetTop;
   }
 
   /* ---------- Card poses: [x, y, rotation, scale, opacity] ---------- */
   const step = R => 2 * Math.asin(Math.min(1, 1.05 * cw / (2 * R)));
   function fan(i) {
-    if (i > 5) return [W * .5, H * 1.4, 0, 1, 0];
+    if (i > 5) return [W * .5, H * 1.5, 0, 1, 1]; // waits below the screen
     const R = mob ? W * 1.35 : 1250 * W / 1440, a = (i - 2.5) * step(R), cy = H * .86 + R;
     return mob ? [W * .5 + R * Math.sin(a), cy - R * Math.cos(a) + cw * .2, a / rad, 1, 1]
       : [W * .55 + R * Math.sin(a) - W * .02, cy - R * Math.cos(a), a / rad, 1, 1];
@@ -602,7 +496,7 @@ html:not(.motion) .home>nav{background:var(--bg);border-bottom:1px solid var(--l
   const scatD = [[.08, .46, -20], [.20, .86, -12], [.80, .84, 14], [.38, 1.04, -8], [.92, .42, 16], [.62, 1.04, 9]];
   const scatM = [[.06, .60, -20], [.45, .66, 12], [.94, .60, 16], [.22, .93, -14], [.72, .96, 9], [.5, 1.3, 0]];
   function scatter(i) {
-    if (i > 5) return [W * .5, H * 1.4, 0, 1, 0];
+    if (i > 5) return [W * .5, H * 1.5, 0, 1, 1]; // waits below the screen
     const [x, y, r] = (mob ? scatM : scatD)[i];
     return [W * x, H * (H < 500 && y < .1 ? y + .08 : y), r, 1, 1];
   }
@@ -611,10 +505,11 @@ html:not(.motion) .home>nav{background:var(--bg);border-bottom:1px solid var(--l
     const R = mob ? W * 1.2 : 900 * W / 1440, slot = (((i + rot) % 12) + 12) % 12 - 5.5, a = slot * step(R), cy = H * (mob ? .76 : .82) + R;
     return [W * .5 + R * Math.sin(a), cy - R * Math.cos(a), a / rad, 1, clamp((62 - Math.abs(a / rad)) / 4)];
   }
+  // p runs from 0 to 1 over the whole section. The demo list starts to cover the stage at about .74
   function target(i, p) {
-    if (p < .21) return mix(fan(i), scatter(i), eInOut(map(p, .004, .085)));
-    if (p < .31) return mix(scatter(i), pile(i), eInOut(map(p, .21, .31)));
-    return mix(pile(i), wheel(i, -3 * eInOut(map(p, .41, .57))), eGlide(map(p, .31, .41)));
+    if (p < .34) return mix(fan(i), scatter(i), eInOut(map(p, .01, .24)));
+    if (p < .52) return mix(scatter(i), pile(i), eInOut(map(p, .34, .52)));
+    return mix(pile(i), wheel(i, -3 * map(p, .66, 1)), eGlide(map(p, .52, .7)));
   }
   const paint = (c, [x, y, r, s, o]) => {
     c.el.style.transform = `translate3d(${x}px,${y}px,0) rotate(${r}deg) scale(${s})`;
@@ -685,36 +580,22 @@ html:not(.motion) .home>nav{background:var(--bg);border-bottom:1px solid var(--l
     }
   }
 
-  /* ---------- Smooth wheel (desktop, fine pointer), only inside the story ---------- */
-  let sy = scrollY, ty = scrollY, lastWheel = -1e9;
   const fine = matchMedia('(hover:hover) and (pointer:fine)').matches;
-  if (motion && fine) addEventListener('wheel', e => {
-    const end = manTop + manLen;
-    if (e.defaultPrevented || e.ctrlKey || e.metaKey || e.shiftKey || Math.abs(e.deltaX) > Math.abs(e.deltaY) || scrollY > end || (scrollY >= end - 1 && e.deltaY > 0)) return;
-    e.preventDefault();
-    const now = performance.now();
-    if (now - lastWheel > 250) ty = scrollY;
-    lastWheel = now;
-    ty = clamp(ty + e.deltaY * (e.deltaMode === 1 ? 32 : e.deltaMode === 2 ? H : 1) * .75, 0, root.scrollHeight - H);
-    scrollTo({ top: ty, behavior: 'instant' });
-  }, { passive: false });
 
   /* ---------- Frame ---------- */
-  let last = performance.now(), start = last, skyP = 0, vidReady = false;
+  let last = performance.now(), start = last, sy = scrollY;
   const follow = (w, dt) => 1 - (1 - w) ** (dt / 16.67);
   function frame(now) {
     requestAnimationFrame(frame);
     const dt = Math.min(100, now - last); last = now;
     const real = scrollY;
-    if (now - lastWheel > 250) ty = real;
-    sy = !fine || Math.abs(real - sy) > H * 4 ? real : Math.abs(real - sy) < .3 ? real : sy + (real - sy) * follow(.06, dt);
+    sy = !fine || Math.abs(real - sy) > H * 4 ? real : Math.abs(real - sy) < .3 ? real : sy + (real - sy) * follow(.1, dt);
 
     const t = (now - start) / 1000;
     if (!introDone) intro(real > H ? END + 1 : t);
 
-    const inMan = real + navH > manTop && real + navH < manTop + manLen + H;
-    document.body.classList.toggle('solid-nav', real + navH >= manTop + manLen + H);
-    if (real > manTop + manLen + H) { document.body.classList.remove('dark-nav'); if (!vid.paused) vid.pause(); return; }
+    document.body.classList.toggle('solid-nav', real + navH >= sheetTop);
+    if (real > sheetTop) return;
 
     const p = clamp((sy - storyTop) / storyLen);
 
@@ -732,7 +613,6 @@ html:not(.motion) .home>nav{background:var(--bg);border-bottom:1px solid var(--l
     }
 
     // Cards
-    let settled = true;
     cards.forEach((c, i) => {
       const to = target(i, p);
       if (p < .0005 || !c.pose) {
@@ -743,53 +623,14 @@ html:not(.motion) .home>nav{background:var(--bg);border-bottom:1px solid var(--l
         c.pose = to;
       } else if (c.pose[4] < .02 && Math.abs(to[0] - c.pose[0]) > W * .6) c.pose = to; // wrapped round the wheel, off screen
       else c.pose = mix(c.pose, to, follow(c.w, dt));
-      if (Math.hypot(c.pose[0] - to[0], c.pose[1] - to[1]) > 3 || Math.abs(c.pose[2] - to[2]) > 1) settled = false;
       paint(c, c.pose);
     });
 
     // Process block
-    const po = map(p, .05, .075);
+    const po = map(p, .13, .19);
     proc.style.opacity = po;
     proc.style.visibility = po ? 'visible' : 'hidden';
-    if (p > .078) proc.classList.add('in'); else if (p < .05) proc.classList.remove('in');
-
-    // Sky waits until the wheel has stopped and every card has settled
-    const want = p >= .57 && (settled || skyP > .02) ? map(p, .62, .74) : 0;
-    skyP = Math.abs(want - skyP) < .0008 ? want : skyP + (want - skyP) * follow(.09, dt);
-    const skyOn = skyP > 0;
-    sky.style.visibility = skyOn ? 'visible' : 'hidden';
-    let dark = 0;
-    if (skyOn) {
-      const e = eInOut(skyP), w0 = mob ? .42 : .17, h0 = mob ? .16 : .20, cy = .5 - (mob ? .06 : .12), k = (1 - e) * 100;
-      sky.style.opacity = map(skyP, 0, .04);
-      sky.style.clipPath = e >= 1 ? 'none' : `inset(${(cy - h0 / 2) * k}% ${(1 - w0) / 2 * k}% ${(1 - cy - h0 / 2) * k}% round ${14 * (1 - e)}px)`;
-      plate.style.transform = vid.style.transform = `scale(${1.18 - .18 * e})`;
-      const q = map(p, .88, .97) ** 1.6 * map(skyP, .9, 1);
-      const yaw = lerp(-10, 10, map(p, .74, .88)), bob = Math.sin(now / 1000 * 1.6) * 6 * n * (1 - q);
-      cam.style.filter = q > .02 ? 'none' : '';
-      cam.style.transform = `translateY(${bob - (1 - e) * H * (mob ? .07 : .13)}px) perspective(900px) rotateY(${yaw * (1 - q)}deg) scale(${(.5 + .5 * e) * (1 + q * q * 28)})`;
-      skyWords.forEach(el => { el.style.opacity = 1 - map(q, .02, .2); });
-      dark = map(q, .45, .85);
-    }
-    black.style.opacity = dark;
-    if (skyP > .985) sky.classList.add('in'); else if (skyP < .5) sky.classList.remove('in');
-    if (p > .5 && !vidReady) {
-      vidReady = true;
-      vid.src = 'https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20261118_065029_a6ae2ebb-cd79-41fd-ae60-6b66fdda04ee.mp4';
-      vid.addEventListener('playing', () => { vid.playbackRate = .6; vid.classList.add('on'); });
-    }
-    if (vidReady) {
-      const play = skyOn && dark < 1 && real < manTop;
-      if (play && vid.paused) vid.play().catch(() => {}); else if (!play && !vid.paused) vid.pause();
-    }
-    document.body.classList.toggle('dark-nav', inMan || ((p > .985 || dark > .6) && real < manTop + manLen));
-
-    // Manifesto
-    if (sy > manTop - H) {
-      const x = lerp(W * (mob ? .08 : .06), -(trackW - W * .9), clamp((sy - manTop) / manLen));
-      track.style.transform = `translate3d(${x}px,-50%,0)`;
-      if (manTop - sy < H * .2) for (const it of items) if (!it.done && x + it.x < W * (mob ? .92 : .86)) { it.done = true; it.el.classList.add('on'); }
-    }
+    if (p > .15) proc.classList.add('in'); else if (p < .13) proc.classList.remove('in');
   }
 
   measure();
