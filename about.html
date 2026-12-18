@@ -30,7 +30,12 @@
    "name": "SM Builds",
    "url": "https://www.sahilmakhamale.com/",
    "description": "SM Builds is a web design and development agency in Pune, India. It builds business websites, mobile apps and AI integrations for small and growing businesses.",
-   "logo": "https://www.sahilmakhamale.com/assets/logo.png",
+   "logo": {
+    "@type": "ImageObject",
+    "@id": "https://www.sahilmakhamale.com/#logo",
+    "url": "https://www.sahilmakhamale.com/assets/logo.png",
+    "contentUrl": "https://www.sahilmakhamale.com/assets/logo.png"
+   },
    "image": "https://www.sahilmakhamale.com/assets/share.jpg",
    "telephone": "+917262854580",
    "sameAs": [
@@ -48,6 +53,10 @@
      "name": "Pune"
     },
     {
+     "@type": "City",
+     "name": "Pimpri-Chinchwad"
+    },
+    {
      "@type": "Country",
      "name": "India"
     }
@@ -59,7 +68,13 @@
     "React Native",
     "AI integration",
     "Search engine optimisation"
-   ]
+   ],
+   "contactPoint": {
+    "@type": "ContactPoint",
+    "telephone": "+917262854580",
+    "contactType": "customer service",
+    "areaServed": "IN"
+   }
   },
   {
    "@type": "BreadcrumbList",
@@ -115,7 +130,7 @@
 <header class="page-hero">
   <div class="wrap">
     <h1>A small agency <i>that ships real products</i></h1>
-    <p>SM Builds is a web design and development agency in Pune, India. It builds business websites, mobile apps and AI integrations for small and growing businesses.</p>
+    <p>SM Builds is a web design and development agency in Pune, India. It builds business websites, mobile apps and AI integrations for small and growing businesses. We work with businesses in Pune and Pimpri-Chinchwad, at your shop or online, and with clients across India online.</p>
   </div>
 </header>
 
@@ -136,7 +151,7 @@
       <h2>Quick facts</h2>
       <ul>
         <li><b>Based in</b> Pune, Maharashtra, India</li>
-        <li><b>Works with</b> businesses in Pune and across India</li>
+        <li><b>Works with</b> businesses in Pune and Pimpri-Chinchwad, in person or online, and across India online</li>
         <li><b>Services</b> websites, mobile apps, AI integration</li>
         <li><b>Websites for</b> cafes, restaurants, online shops, real estate and food brands</li>
         <li><b>Standard website</b> 4–5 pages in about 7 days</li>
@@ -161,6 +176,6 @@
   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"/></svg>
 </button>
 
-<script src="/js/main.js"></script>
+<script src="/js/main.js" defer></script>
 </body>
 </html>

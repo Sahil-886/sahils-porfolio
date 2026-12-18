@@ -30,7 +30,12 @@
    "name": "SM Builds",
    "url": "https://www.sahilmakhamale.com/",
    "description": "SM Builds is a web design and development agency in Pune, India. It builds business websites, mobile apps and AI integrations for small and growing businesses.",
-   "logo": "https://www.sahilmakhamale.com/assets/logo.png",
+   "logo": {
+    "@type": "ImageObject",
+    "@id": "https://www.sahilmakhamale.com/#logo",
+    "url": "https://www.sahilmakhamale.com/assets/logo.png",
+    "contentUrl": "https://www.sahilmakhamale.com/assets/logo.png"
+   },
    "image": "https://www.sahilmakhamale.com/assets/share.jpg",
    "telephone": "+917262854580",
    "sameAs": [
@@ -48,6 +53,10 @@
      "name": "Pune"
     },
     {
+     "@type": "City",
+     "name": "Pimpri-Chinchwad"
+    },
+    {
      "@type": "Country",
      "name": "India"
     }
@@ -59,7 +68,13 @@
     "React Native",
     "AI integration",
     "Search engine optimisation"
-   ]
+   ],
+   "contactPoint": {
+    "@type": "ContactPoint",
+    "telephone": "+917262854580",
+    "contactType": "customer service",
+    "areaServed": "IN"
+   }
   },
   {
    "@type": "BreadcrumbList",
@@ -98,6 +113,10 @@
     {
      "@type": "City",
      "name": "Pune"
+    },
+    {
+     "@type": "City",
+     "name": "Pimpri-Chinchwad"
     },
     {
      "@type": "Country",
@@ -300,6 +319,6 @@
   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"/></svg>
 </button>
 
-<script src="/js/main.js"></script>
+<script src="/js/main.js" defer></script>
 </body>
 </html>
